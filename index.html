@@ -1,0 +1,3514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aktivitas Ritmik (Senam Irama) — Media Pembelajaran Interaktif PJOK</title>
+  <style>
+    :root {
+      --bg-app: #09111e;
+      --bg-panel: #111c30;
+      --bg-card: #182742;
+      --bg-card-hover: #213559;
+      --bg-stage: #070e1b;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(148, 163, 184, 0.35);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent-cyan: #22d3ee;
+      --accent-cyan-dim: rgba(34, 211, 238, 0.16);
+      --accent-green: #34d399;
+      --accent-green-dim: rgba(52, 211, 153, 0.18);
+      --accent-amber: #fbbf24;
+      --accent-red: #f87171;
+      --accent-red-dim: rgba(248, 113, 113, 0.18);
+
+      --left-color: #38bdf8;
+      --right-color: #fb923c;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.38);
+      --t-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(56, 189, 248, 0.08), transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(251, 146, 60, 0.08), transparent 42%),
+        var(--bg-app);
+    }
+
+    /* Header */
+    .app-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(10px, 1.2vw, 22px);
+      padding: clamp(8px, 0.9vh, 14px) clamp(14px, 1.5vw, 26px);
+      background: rgba(17, 28, 48, 0.96);
+      border-bottom: 1px solid var(--border-subtle);
+      min-height: 70px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1vw, 16px);
+      min-width: 0;
+    }
+
+    .brand-icon {
+      flex: 0 0 auto;
+      width: clamp(46px, 3vw, 56px);
+      height: clamp(46px, 3vw, 56px);
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(251, 146, 60, 0.25));
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      display: grid;
+      place-items: center;
+      color: var(--accent-cyan);
+    }
+
+    .header-titles {
+      min-width: 0;
+    }
+
+    .header-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: clamp(11px, 0.72vw, 15px);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+
+    .kicker-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 10px var(--accent-green);
+    }
+
+    .header-titles h1 {
+      margin: 2px 0 0;
+      font-size: clamp(17px, 1.35vw, 30px);
+      font-weight: 800;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Mode Switcher in Header */
+    .mode-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--bg-stage);
+      border: 1.5px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .mode-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 0 clamp(14px, 1.3vw, 24px);
+      border-radius: 10px;
+      font-size: clamp(13px, 0.95vw, 20px);
+      font-weight: 800;
+      color: var(--text-secondary);
+      transition: all var(--t-fast);
+      white-space: nowrap;
+    }
+
+    .mode-tab:hover { color: var(--text-primary); }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+      color: #041d2b;
+      box-shadow: 0 4px 16px rgba(34, 211, 238, 0.35);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 1vw, 16px);
+      flex-shrink: 0;
+    }
+
+    .teacher-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      min-height: 52px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      font-size: clamp(12px, 0.88vw, 19px);
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .teacher-badge svg {
+      color: var(--accent-amber);
+      flex-shrink: 0;
+    }
+
+    .btn-fullscreen {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      min-width: 52px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #ffffff;
+      font-size: clamp(13px, 0.88vw, 18px);
+      font-weight: 800;
+      transition: transform var(--t-fast), filter var(--t-fast);
+      white-space: nowrap;
+    }
+
+    .btn-fullscreen:hover { filter: brightness(1.12); }
+    .btn-fullscreen:active { transform: scale(0.97); }
+
+    /* Mode Views */
+    .mode-view {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: none;
+    }
+
+    .mode-view.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ========================================================================
+     * MODE 1: SPLIT SCREEN (MEMAHAMI)
+     * ======================================================================== */
+    .main-workspace {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: clamp(340px, 29vw, 560px) 1fr;
+      gap: clamp(10px, 1vw, 20px);
+      padding: clamp(10px, 1vh, 16px) clamp(12px, 1.3vw, 24px);
+    }
+
+    .nav-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(10px, 0.9vw, 16px);
+      box-shadow: var(--shadow-card);
+      gap: 8px;
+    }
+
+    .panel-section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .panel-section-title h2 {
+      margin: 0;
+      font-size: clamp(15px, 1.05vw, 22px);
+      font-weight: 800;
+    }
+
+    .count-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-cyan-dim);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--accent-cyan);
+      font-size: clamp(12px, 0.78vw, 16px);
+      font-weight: 800;
+    }
+
+    .movement-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(5px, 0.55vh, 9px);
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+
+    .movement-list::-webkit-scrollbar { width: 6px; }
+    .movement-list::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+    }
+
+    .movement-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: clamp(52px, 5.2vh, 68px);
+      padding: 7px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 2px solid transparent;
+      text-align: left;
+      transition: all var(--t-fast);
+      flex-shrink: 0;
+    }
+
+    .movement-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .movement-btn:active { transform: scale(0.985); }
+
+    .movement-btn.active {
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.24), rgba(24, 39, 66, 0.96));
+      border-color: var(--accent-cyan);
+      box-shadow: 0 5px 16px rgba(34, 211, 238, 0.18);
+    }
+
+    .movement-num {
+      flex: 0 0 auto;
+      width: clamp(34px, 2.2vw, 42px);
+      height: clamp(34px, 2.2vw, 42px);
+      border-radius: 10px;
+      background: rgba(9, 17, 30, 0.85);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: clamp(14px, 0.92vw, 19px);
+      font-weight: 900;
+      color: var(--text-secondary);
+    }
+
+    .movement-btn.active .movement-num {
+      background: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      color: #041d2b;
+    }
+
+    .movement-meta {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .movement-name {
+      display: block;
+      font-size: clamp(13px, 0.92vw, 19px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .movement-tag {
+      display: block;
+      margin-top: 2px;
+      font-size: clamp(11px, 0.72vw, 14px);
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .movement-btn.active .movement-tag {
+      color: var(--accent-cyan);
+    }
+
+    /* Right Stage Panel */
+    .stage-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      gap: clamp(8px, 0.8vh, 13px);
+    }
+
+    .canvas-card {
+      flex: 1 1 auto;
+      min-height: 220px;
+      position: relative;
+      background: radial-gradient(circle at 50% 35%, #132440 0%, var(--bg-stage) 76%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stage-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage-overlay-top {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .stage-title-box {
+      pointer-events: auto;
+      background: rgba(7, 14, 27, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      max-width: 58%;
+    }
+
+    .stage-badges-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .stage-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: clamp(11px, 0.72vw, 15px);
+      font-weight: 800;
+    }
+
+    .badge-kaki {
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+    }
+
+    .badge-tangan {
+      background: rgba(251, 146, 60, 0.2);
+      border: 1px solid rgba(251, 146, 60, 0.5);
+      color: #fdba74;
+    }
+
+    .stage-move-title {
+      margin: 0;
+      font-size: clamp(16px, 1.22vw, 26px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .stage-top-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .limb-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(7, 14, 27, 0.86);
+      border: 1px solid var(--border-strong);
+      font-size: clamp(12px, 0.8vw, 17px);
+      font-weight: 700;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .swatch-left { background: var(--left-color); box-shadow: 0 0 10px rgba(56, 189, 248, 0.8); }
+    .swatch-right { background: var(--right-color); box-shadow: 0 0 10px rgba(251, 146, 60, 0.8); }
+
+    .view-switcher {
+      display: inline-flex;
+      background: rgba(7, 14, 27, 0.88);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .view-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 8px;
+      font-size: clamp(12px, 0.78vw, 16px);
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all var(--t-fast);
+    }
+
+    .view-btn.active {
+      background: var(--accent-cyan);
+      color: #041d2b;
+      font-weight: 800;
+    }
+
+    .stage-phase-banner {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      max-width: 92%;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(7, 14, 27, 0.90);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: var(--text-primary);
+      font-size: clamp(13px, 0.94vw, 20px);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .stage-phase-banner strong {
+      color: var(--accent-amber);
+      margin-right: 6px;
+    }
+
+    /* Beat Indicator Row (Set indicator + 1-8) */
+    .beat-row {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: clamp(110px, 9.5vw, 170px) 1fr;
+      gap: clamp(8px, 0.7vw, 14px);
+      align-items: stretch;
+    }
+
+    .set-indicator {
+      min-height: clamp(52px, 5vh, 66px);
+      border-radius: var(--radius-md);
+      background: var(--bg-panel);
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+    }
+
+    .set-indicator-label {
+      font-size: clamp(10px, 0.65vw, 13px);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .set-indicator-val {
+      font-size: clamp(16px, 1.15vw, 24px);
+      font-weight: 900;
+      color: var(--accent-amber);
+      line-height: 1.15;
+    }
+
+    .beat-bar {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: clamp(6px, 0.6vw, 12px);
+    }
+
+    .beat-tile {
+      min-height: clamp(52px, 5vh, 66px);
+      border-radius: var(--radius-md);
+      background: var(--bg-panel);
+      border: 1.5px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(18px, 1.35vw, 28px);
+      font-weight: 900;
+      color: var(--text-muted);
+      transition: transform 90ms ease, background 90ms ease, border-color 90ms ease, color 90ms ease;
+      position: relative;
+    }
+
+    .beat-tile:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .beat-tile[data-beat="1"]::after {
+      content: "AKSEN";
+      position: absolute;
+      bottom: 3px;
+      font-size: clamp(8px, 0.5vw, 11px);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      opacity: 0.72;
+    }
+
+    .beat-tile.active {
+      background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+      border-color: #67e8f9;
+      color: #041d2b;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 6px 18px rgba(34, 211, 238, 0.42);
+    }
+
+    .beat-tile[data-beat="1"].active {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      border-color: #fde68a;
+      color: #2c1600;
+      box-shadow: 0 6px 20px rgba(251, 191, 36, 0.52);
+    }
+
+    /* Playback Controls */
+    .controls-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: clamp(8px, 0.8vw, 14px);
+      padding: clamp(8px, 0.75vh, 12px) clamp(10px, 1vw, 16px);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: clamp(13px, 0.88vw, 18px);
+      font-weight: 800;
+      transition: all var(--t-fast);
+      white-space: nowrap;
+    }
+
+    .ctrl-btn:hover { background: var(--bg-card-hover); }
+    .ctrl-btn:active { transform: scale(0.97); }
+
+    .ctrl-btn.primary {
+      min-width: clamp(120px, 8.5vw, 170px);
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: rgba(52, 211, 153, 0.65);
+      color: #022c22;
+    }
+
+    .ctrl-btn.primary.paused-state {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-color: rgba(251, 191, 36, 0.7);
+      color: #271300;
+    }
+
+    .ctrl-btn.muted {
+      background: var(--accent-red-dim);
+      border-color: rgba(248, 113, 113, 0.55);
+      color: #fecaca;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      background: var(--bg-stage);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      gap: 4px;
+    }
+
+    .speed-btn {
+      min-height: 52px;
+      padding: 0 12px;
+      border-radius: 9px;
+      font-size: clamp(12px, 0.82vw, 17px);
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all var(--t-fast);
+      white-space: nowrap;
+    }
+
+    .speed-btn.active {
+      background: var(--accent-cyan);
+      color: #041d2b;
+      font-weight: 800;
+    }
+
+    .bpm-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      min-height: 52px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .bpm-label {
+      font-size: clamp(12px, 0.82vw, 17px);
+      font-weight: 800;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      min-width: 82px;
+    }
+
+    .bpm-label span {
+      color: var(--accent-cyan);
+      font-size: clamp(14px, 0.96vw, 20px);
+    }
+
+    .bpm-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: clamp(110px, 8.5vw, 190px);
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-stage);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+    }
+
+    .bpm-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      border: 3px solid #041d2b;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .bpm-slider::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      border: 3px solid #041d2b;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Explanation Box */
+    .explanation-card {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: clamp(10px, 1.1vw, 20px);
+      padding: clamp(10px, 1vh, 16px) clamp(14px, 1.2vw, 20px);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .exp-col {
+      min-width: 0;
+    }
+
+    .exp-label {
+      font-size: clamp(11px, 0.74vw, 15px);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    .exp-label.kaki { color: var(--left-color); }
+    .exp-label.tangan { color: var(--right-color); }
+
+    .exp-title-main {
+      margin: 0 0 4px;
+      font-size: clamp(15px, 1.08vw, 23px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .exp-count-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--accent-amber);
+      font-size: clamp(12px, 0.8vw, 16px);
+      font-weight: 800;
+    }
+
+    .exp-text {
+      margin: 0;
+      font-size: clamp(12px, 0.88vw, 18px);
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    /* ========================================================================
+     * MODE 2: KUIS PASANGAN GERAKAN (TAP-TO-MATCH)
+     * ======================================================================== */
+    .quiz-workspace {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1vh, 16px);
+      padding: clamp(12px, 1.2vh, 18px) clamp(16px, 1.8vw, 32px);
+    }
+
+    .quiz-topbar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+
+    .quiz-mode-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-mode-btn {
+      min-height: 52px;
+      padding: 0 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: clamp(13px, 0.9vw, 18px);
+      font-weight: 800;
+      transition: all var(--t-fast);
+    }
+
+    .quiz-mode-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+      border-color: #67e8f9;
+      color: #041d2b;
+    }
+
+    .quiz-stats-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      min-height: 52px;
+      padding: 6px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: clamp(13px, 0.9vw, 18px);
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .stat-pill strong {
+      font-size: clamp(16px, 1.15vw, 24px);
+      color: var(--accent-amber);
+    }
+
+    .stat-pill.green strong { color: var(--accent-green); }
+
+    .quiz-feedback-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 56px;
+      padding: 8px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(24, 39, 66, 0.78);
+      border: 1.5px solid var(--border-strong);
+      font-size: clamp(14px, 0.98vw, 20px);
+      font-weight: 700;
+      transition: all var(--t-fast);
+    }
+
+    .quiz-feedback-bar.success {
+      background: var(--accent-green-dim);
+      border-color: var(--accent-green);
+      color: #d1fae5;
+    }
+
+    .quiz-feedback-bar.error {
+      background: var(--accent-red-dim);
+      border-color: var(--accent-red);
+      color: #fee2e2;
+    }
+
+    .btn-preview-match {
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #022c22;
+      font-size: clamp(13px, 0.88vw, 18px);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .quiz-board {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(14px, 2vw, 34px);
+    }
+
+    .quiz-column {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(10px, 1vw, 16px);
+      box-shadow: var(--shadow-card);
+      gap: 10px;
+    }
+
+    .quiz-col-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: clamp(15px, 1.1vw, 22px);
+      font-weight: 800;
+    }
+
+    .quiz-col-header.kaki {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+    }
+
+    .quiz-col-header.tangan {
+      background: rgba(251, 146, 60, 0.14);
+      border: 1px solid rgba(251, 146, 60, 0.4);
+      color: #fdba74;
+    }
+
+    .quiz-cards-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      gap: clamp(6px, 0.7vh, 12px);
+      overflow-y: auto;
+    }
+
+    .quiz-cards-list.dense {
+      justify-content: flex-start;
+      gap: clamp(4px, 0.5vh, 8px);
+    }
+
+    .quiz-card {
+      width: 100%;
+      min-height: 58px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: clamp(15px, 1.15vw, 24px);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      transition: transform var(--t-fast), background var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
+      flex: 1 1 auto;
+    }
+
+    .quiz-cards-list.dense .quiz-card {
+      min-height: 52px;
+      padding: 6px 16px;
+      font-size: clamp(14px, 0.96vw, 20px);
+    }
+
+    .quiz-card:hover:not(:disabled) {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-cyan);
+    }
+
+    .quiz-card:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .quiz-card.selected {
+      background: rgba(34, 211, 238, 0.22);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.35), 0 8px 20px rgba(34, 211, 238, 0.2);
+    }
+
+    .quiz-card.matched {
+      background: var(--accent-green-dim);
+      border-color: var(--accent-green);
+      color: #d1fae5;
+      cursor: default;
+      opacity: 0.95;
+    }
+
+    .quiz-card.wrong {
+      background: var(--accent-red-dim);
+      border-color: var(--accent-red);
+      color: #fee2e2;
+      animation: cardShake 0.42s ease;
+    }
+
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+
+    .card-badge {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: clamp(11px, 0.75vw, 15px);
+      font-weight: 800;
+      background: rgba(9, 17, 30, 0.72);
+      color: var(--text-muted);
+    }
+
+    .quiz-card.matched .card-badge {
+      background: var(--accent-green);
+      color: #022c22;
+    }
+
+    .quiz-card.selected .card-badge {
+      background: var(--accent-cyan);
+      color: #041d2b;
+    }
+
+    /* Quiz Completion Banner / Overlay */
+    .quiz-complete-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 20px;
+    }
+
+    .quiz-complete-overlay.open {
+      display: flex;
+    }
+
+    .complete-modal {
+      width: min(680px, 94vw);
+      background: var(--bg-panel);
+      border: 2px solid var(--accent-green);
+      border-radius: 24px;
+      padding: clamp(24px, 3vw, 40px);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .complete-trophy {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--accent-green-dim);
+      border: 2px solid var(--accent-green);
+      display: grid;
+      place-items: center;
+      color: var(--accent-green);
+    }
+
+    .complete-modal h2 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 2vw, 38px);
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .complete-modal p {
+      margin: 0 0 22px;
+      font-size: clamp(15px, 1.15vw, 22px);
+      color: var(--text-secondary);
+    }
+
+    .complete-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .complete-stat {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+    }
+
+    .complete-stat span {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .complete-stat strong {
+      display: block;
+      margin-top: 4px;
+      font-size: clamp(22px, 1.8vw, 34px);
+      font-weight: 900;
+      color: var(--accent-amber);
+    }
+
+    .complete-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-big-action {
+      min-height: 60px;
+      padding: 0 28px;
+      border-radius: 14px;
+      font-size: clamp(16px, 1.15vw, 22px);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform var(--t-fast);
+    }
+
+    .btn-big-action:active { transform: scale(0.97); }
+
+    .btn-big-action.primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #022c22;
+    }
+
+    .btn-big-action.secondary {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    /* Preview Modal for Quiz Match */
+    .preview-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 70;
+      padding: 20px;
+    }
+
+    .preview-modal-overlay.open {
+      display: flex;
+    }
+
+    .preview-modal {
+      width: min(860px, 94vw);
+      height: min(640px, 88vh);
+      background: var(--bg-panel);
+      border: 2px solid var(--accent-cyan);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .preview-header h3 {
+      margin: 0;
+      font-size: clamp(18px, 1.4vw, 26px);
+      font-weight: 800;
+    }
+
+    .preview-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 35%, #132440 0%, var(--bg-stage) 76%);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .preview-desc {
+      margin: 0;
+      font-size: clamp(14px, 0.98vw, 19px);
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    @media (max-width: 1120px) {
+      html, body { overflow: auto; }
+      .app-shell { height: auto; min-height: 100vh; overflow: visible; }
+      .app-header { flex-wrap: wrap; }
+      .main-workspace { grid-template-columns: 1fr; }
+      .canvas-card { min-height: 360px; }
+      .explanation-card { grid-template-columns: 1fr; }
+      .quiz-board { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="4.5" r="2.2"/>
+            <path d="M7 9.5l5 1.5 5-2"/>
+            <path d="M12 11v4.5"/>
+            <path d="M9 21l3-5.5 3.5 5.5"/>
+          </svg>
+        </div>
+        <div class="header-titles">
+          <div class="header-kicker">
+            <span class="kicker-dot"></span>
+            Media Pembelajaran Interaktif PJOK
+          </div>
+          <h1>Aktivitas Ritmik (Senam Irama)</h1>
+        </div>
+      </div>
+
+      <!-- Tab Switcher 2 Mode Utama -->
+      <nav class="mode-switcher" role="tablist" aria-label="Pilih Mode Pembelajaran">
+        <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="materi">
+          1. Materi &amp; Visualisasi
+        </button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="kuis">
+          2. Kuis Pasangan Gerakan
+        </button>
+      </nav>
+
+      <div class="header-right">
+        <div class="teacher-badge" title="Identitas Pengajar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Guru Olahraga: Hermansyah, S.Pd., Gr.</span>
+        </div>
+
+        <button type="button" id="btnFullscreen" class="btn-fullscreen" aria-label="Tampilkan Layar Penuh">
+          <svg id="fsIconEnter" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+          </svg>
+          <svg id="fsIconExit" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+          </svg>
+          <span id="fsLabel">Layar Penuh</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         MODE 1: MATERI & VISUALISASI
+         ====================================================================== -->
+    <section id="viewMateri" class="mode-view active" aria-label="Mode Materi dan Visualisasi">
+      <main class="main-workspace">
+        <!-- Panel Kiri: Daftar 11 Rangkaian Gerakan -->
+        <aside class="nav-panel" aria-label="Daftar 11 Rangkaian Gerakan">
+          <div class="panel-section-title">
+            <h2>11 Rangkaian Gerakan</h2>
+            <span class="count-pill" id="navProgressPill">1 / 11</span>
+          </div>
+          <div class="movement-list" id="movementList" role="listbox" aria-label="Pilihan Gerakan"></div>
+        </aside>
+
+        <!-- Panel Kanan: Panggung Visualisasi & Kontrol -->
+        <section class="stage-panel" aria-label="Panggung Visualisasi dan Penjelasan">
+          <div class="canvas-card" id="canvasContainer">
+            <canvas id="ritmikCanvas" class="stage-canvas"></canvas>
+
+            <div class="stage-overlay-top">
+              <div class="stage-title-box">
+                <div class="stage-badges-row">
+                  <span class="stage-badge badge-kaki" id="stageKakiBadge">Kaki: Marching</span>
+                  <span class="stage-badge badge-tangan" id="stageTanganBadge">Tangan: Open the Window</span>
+                </div>
+                <h2 class="stage-move-title" id="stageMoveTitle">Marching + Open the Window</h2>
+              </div>
+
+              <div class="stage-top-right">
+                <div class="limb-legend" aria-label="Legenda Warna Sisi Tubuh">
+                  <span class="legend-item">
+                    <span class="legend-swatch swatch-left"></span>
+                    <span>Kiri (Biru)</span>
+                  </span>
+                  <span class="legend-item">
+                    <span class="legend-swatch swatch-right"></span>
+                    <span>Kanan (Oranye)</span>
+                  </span>
+                </div>
+
+                <div class="view-switcher" role="group" aria-label="Sudut Pandang Kamera">
+                  <button type="button" class="view-btn active" data-view="auto">Serong 3/4</button>
+                  <button type="button" class="view-btn" data-view="front">Depan</button>
+                  <button type="button" class="view-btn" data-view="side">Samping</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-phase-banner" id="stagePhaseBanner">
+              <strong>Hitungan 1:</strong> Siap melakukan gerakan...
+            </div>
+          </div>
+
+          <!-- Indikator Set & Hitungan 1-8 -->
+          <div class="beat-row">
+            <div class="set-indicator" aria-live="polite">
+              <span class="set-indicator-label" id="setCountType">2×8 Hitungan</span>
+              <span class="set-indicator-val" id="setIndicatorVal">Set 1/2</span>
+            </div>
+            <div class="beat-bar" id="beatBar" role="group" aria-label="Indikator Hitungan 1 sampai 8">
+              <button type="button" class="beat-tile" data-beat="1">1</button>
+              <button type="button" class="beat-tile" data-beat="2">2</button>
+              <button type="button" class="beat-tile" data-beat="3">3</button>
+              <button type="button" class="beat-tile" data-beat="4">4</button>
+              <button type="button" class="beat-tile" data-beat="5">5</button>
+              <button type="button" class="beat-tile" data-beat="6">6</button>
+              <button type="button" class="beat-tile" data-beat="7">7</button>
+              <button type="button" class="beat-tile" data-beat="8">8</button>
+            </div>
+          </div>
+
+          <!-- Kontrol Pemutaran -->
+          <div class="controls-bar">
+            <div class="ctrl-group">
+              <button type="button" id="btnPlayPause" class="ctrl-btn primary">
+                <svg id="iconPlay" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="iconPause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+                <span id="playPauseText">Putar</span>
+              </button>
+              <button type="button" id="btnReset" class="ctrl-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                Reset
+              </button>
+            </div>
+
+            <div class="speed-group" role="group" aria-label="Pilihan Kecepatan">
+              <button type="button" class="speed-btn" data-speed="0.5">0.5x Slow</button>
+              <button type="button" class="speed-btn active" data-speed="1">1.0x Normal</button>
+              <button type="button" class="speed-btn" data-speed="1.25">1.25x Cepat</button>
+            </div>
+
+            <div class="bpm-control">
+              <label for="bpmSlider" class="bpm-label">Tempo <span id="bpmValue">96</span> BPM</label>
+              <input type="range" id="bpmSlider" class="bpm-slider" min="60" max="140" step="2" value="96" aria-label="Pengatur Tempo BPM" />
+            </div>
+
+            <button type="button" id="btnMute" class="ctrl-btn">
+              <svg id="iconSoundOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+              <svg id="iconSoundOff" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="23" y1="9" x2="17" y2="15"/>
+                <line x1="17" y1="9" x2="23" y2="15"/>
+              </svg>
+              <span id="muteText">Suara Aktif</span>
+            </button>
+          </div>
+
+          <!-- Kotak Penjelasan Singkat -->
+          <article class="explanation-card" aria-label="Penjelasan Singkat Gerakan">
+            <div class="exp-col">
+              <div class="exp-label">Nama &amp; Hitungan</div>
+              <h3 class="exp-title-main" id="expTitle">Marching + Open the Window</h3>
+              <span class="exp-count-badge" id="expCounts">2×8 Hitungan</span>
+            </div>
+            <div class="exp-col">
+              <div class="exp-label kaki">Teknik Kaki</div>
+              <p class="exp-text" id="expKakiDesc"></p>
+            </div>
+            <div class="exp-col">
+              <div class="exp-label tangan">Teknik Tangan</div>
+              <p class="exp-text" id="expTanganDesc"></p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </section>
+
+    <!-- ======================================================================
+         MODE 2: KUIS PASANGAN GERAKAN (TAP-TO-MATCH)
+         ====================================================================== -->
+    <section id="viewKuis" class="mode-view" aria-label="Mode Kuis Pasangan Gerakan">
+      <div class="quiz-workspace">
+        <div class="quiz-topbar">
+          <div class="quiz-mode-group" role="group" aria-label="Mode Jumlah Soal Kuis">
+            <button type="button" class="quiz-mode-btn active" data-qmode="5">
+              Mode Bertahap (5 Pasangan / Ronde)
+            </button>
+            <button type="button" class="quiz-mode-btn" data-qmode="10">
+              Mode Lengkap (Semua 10 Pasangan)
+            </button>
+          </div>
+
+          <div class="quiz-stats-group">
+            <div class="stat-pill" id="quizRoundPill" style="display:inline-flex;">
+              <span>Ronde:</span>
+              <strong id="quizRoundVal">1 / 2</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Skor:</span>
+              <strong id="quizScoreVal">0</strong>
+            </div>
+            <div class="stat-pill green">
+              <span>Pasangan Benar:</span>
+              <strong id="quizMatchedVal">0 / 5</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Percobaan:</span>
+              <strong id="quizAttemptsVal">0</strong>
+            </div>
+            <button type="button" id="btnQuizReset" class="ctrl-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              Acak Soal
+            </button>
+          </div>
+        </div>
+
+        <div class="quiz-feedback-bar" id="quizFeedbackBar" aria-live="polite">
+          <span id="quizFeedbackText">Sentuh satu kartu <strong>Gerakan Kaki</strong> lalu pasangkan dengan kartu <strong>Gerakan Tangan</strong> yang tepat!</span>
+          <button type="button" id="btnQuizPreview" class="btn-preview-match" style="display:none;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <span id="btnQuizPreviewLabel">Lihat Gerakan</span>
+          </button>
+        </div>
+
+        <div class="quiz-board">
+          <div class="quiz-column">
+            <div class="quiz-col-header kaki">
+              <span>Kolom Kiri: Gerakan Kaki</span>
+              <span>Pilih Kartu Kaki</span>
+            </div>
+            <div class="quiz-cards-list" id="quizKakiList"></div>
+          </div>
+
+          <div class="quiz-column">
+            <div class="quiz-col-header tangan">
+              <span>Kolom Kanan: Gerakan Tangan</span>
+              <span>Pilih Pasangan Tangan</span>
+            </div>
+            <div class="quiz-cards-list" id="quizTanganList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Quiz Completion Overlay -->
+  <div class="quiz-complete-overlay" id="quizCompleteOverlay" role="dialog" aria-modal="true" aria-labelledby="completeHeading">
+    <div class="complete-modal">
+      <div class="complete-trophy" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+          <path d="M4 22h16"/>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+        </svg>
+      </div>
+      <h2 id="completeHeading">Hebat! Semua Pasangan Gerakan Tepat!</h2>
+      <p id="completeSubtext">Kamu berhasil mencocokkan seluruh pasangan gerak kaki dan tangan dengan sangat baik.</p>
+      <div class="complete-stats-row">
+        <div class="complete-stat">
+          <span>Skor Akhir</span>
+          <strong id="finalScore">100</strong>
+        </div>
+        <div class="complete-stat">
+          <span>Pasangan Benar</span>
+          <strong id="finalMatched">5 / 5</strong>
+        </div>
+        <div class="complete-stat">
+          <span>Total Percobaan</span>
+          <strong id="finalAttempts">5</strong>
+        </div>
+      </div>
+      <div class="complete-actions">
+        <button type="button" id="btnNextRound" class="btn-big-action primary" style="display:none;">
+          Lanjut Ronde 2 (5 Pasangan Lain)
+        </button>
+        <button type="button" id="btnPlayAgain" class="btn-big-action primary">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Acak Soal / Main Lagi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Movement Preview Modal (for Mode 2) -->
+  <div class="preview-modal-overlay" id="previewModalOverlay" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="preview-modal">
+      <div class="preview-header">
+        <h3 id="previewModalTitle">Pratinjau Gerakan</h3>
+        <button type="button" id="btnClosePreview" class="ctrl-btn">Tutup Pratinjau</button>
+      </div>
+      <div class="preview-stage" id="previewStageContainer">
+        <canvas id="previewCanvas" class="stage-canvas"></canvas>
+      </div>
+      <p class="preview-desc" id="previewModalDesc"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+       * 1. BASE POSE & INTERPOLATION UTILITIES
+       * ======================================================================== */
+      const BASE_POSE = {
+        pelvisX: 0,
+        pelvisZ: 0,
+        pelvisYaw: 0,
+        torsoLean: 0.04,
+        torsoYaw: 0,
+        headNod: 0,
+        lHipPitch: 0,
+        lHipRoll: 0.05,
+        lKnee: 0.06,
+        lAnkle: 0,
+        rHipPitch: 0,
+        rHipRoll: 0.05,
+        rKnee: 0.06,
+        rAnkle: 0,
+        lShPitch: 0.05,
+        lShRoll: 0.14,
+        lShYaw: 0,
+        lElbow: 0.16,
+        lElbowIn: 0.12,
+        rShPitch: 0.05,
+        rShRoll: 0.14,
+        rShYaw: 0,
+        rElbow: 0.16,
+        rElbowIn: 0.12
+      };
+
+      function makePose(overrides) {
+        return Object.assign({}, BASE_POSE, overrides);
+      }
+
+      function smoothstep(t) {
+        const c = Math.max(0, Math.min(1, t));
+        return c * c * (3 - 2 * c);
+      }
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      function interpolateCycle(keyframes, phase, cycleLen) {
+        const p = ((phase % cycleLen) + cycleLen) % cycleLen;
+        let prev = keyframes[0];
+        let next = keyframes[keyframes.length - 1];
+
+        for (let i = 0; i < keyframes.length - 1; i++) {
+          if (p >= keyframes[i].t && p <= keyframes[i + 1].t) {
+            prev = keyframes[i];
+            next = keyframes[i + 1];
+            break;
+          }
+        }
+        const span = next.t - prev.t;
+        const rawT = span > 1e-6 ? (p - prev.t) / span : 0;
+        const eased = smoothstep(rawT);
+
+        const out = {};
+        for (const key in BASE_POSE) {
+          out[key] = lerp(prev.pose[key], next.pose[key], eased);
+        }
+        return out;
+      }
+
+      /* ========================================================================
+       * 2. ALL 11 MOVEMENTS DATA (DISTINCT KINEMATICS + COUNTS + LABELS)
+       * ======================================================================== */
+      const MOVEMENTS = [
+        /* 1. MARCHING + OPEN THE WINDOW (2x8) */
+        {
+          id: "marching_open_window",
+          num: 1,
+          name: "Marching + Open the Window",
+          kakiName: "Marching",
+          tanganName: "Open the Window",
+          sets: 2,
+          totalBeats: 16,
+          countLabel: "2×8 Hitungan",
+          defaultYaw: -0.45,
+          kakiDesc: "Jalan di tempat berirama dengan mengangkat lutut secara bergantian kiri dan kanan pada setiap ketukan.",
+          tanganDesc: "Kedua siku ditekuk 90° setinggi bahu, lalu dibuka lebar ke samping (seperti membuka jendela) dan ditutup kembali di depan dada.",
+          phaseLabels: [
+            "Angkat lutut kiri + buka kedua lengan siku tekuk ke samping",
+            "Angkat lutut kanan + tahan jendela terbuka lebar",
+            "Angkat lutut kiri + tutup lengan ke depan dada",
+            "Angkat lutut kanan + rapatkan lengan di depan dada",
+            "Angkat lutut kiri + buka kembali kedua lengan ke samping",
+            "Angkat lutut kanan + tahan jendela terbuka lebar",
+            "Angkat lutut kiri + tutup kedua lengan ke depan dada",
+            "Angkat lutut kanan + siap lanjut ke Set 2"
+          ],
+          getPose: function (phase) {
+            const sub = phase - Math.floor(phase);
+            const isLeft = Math.floor(phase) % 2 === 0;
+            const lift = Math.pow(Math.sin(sub * Math.PI), 0.85);
+            // Open-close window on 4-beat cycle: open at beats 1-2, closed at beats 3-4
+            const c4 = phase % 4;
+            let winOpen = 0;
+            if (c4 < 1) winOpen = smoothstep(c4);
+            else if (c4 < 2) winOpen = 1;
+            else if (c4 < 3) winOpen = 1 - smoothstep(c4 - 2);
+            else winOpen = 0;
+
+            const yaw = lerp(0.10, 1.44, winOpen);
+            return makePose({
+              torsoLean: 0.03,
+              lHipPitch: isLeft ? lift * 1.32 : -0.03,
+              rHipPitch: !isLeft ? lift * 1.32 : -0.03,
+              lKnee: isLeft ? 0.14 + lift * 1.44 : 0.14,
+              rKnee: !isLeft ? 0.14 + lift * 1.44 : 0.14,
+              lAnkle: isLeft ? -0.32 * lift : 0,
+              rAnkle: !isLeft ? -0.32 * lift : 0,
+              lShPitch: 1.46,
+              rShPitch: 1.46,
+              lShRoll: 0.06,
+              rShRoll: 0.06,
+              lShYaw: yaw,
+              rShYaw: yaw,
+              lElbow: 1.54,
+              rElbow: 1.54,
+              lElbowIn: 0.06,
+              rElbowIn: 0.06
+            });
+          },
+          floorConfig: { type: "marching" }
+        },
+
+        /* 2. SINGLE STEP + BICEP CURL (2x8) */
+        {
+          id: "single_step_bicep_curl",
+          num: 2,
+          name: "Single Step + Bicep Curl",
+          kakiName: "Single Step",
+          tanganName: "Bicep Curl",
+          sets: 2,
+          totalBeats: 16,
+          countLabel: "2×8 Hitungan",
+          defaultYaw: -0.25,
+          kakiDesc: "Melangkah satu langkah ke kanan dan ke kiri secara bergantian diikuti kaki lainnya merapat menyentuh lantai.",
+          tanganDesc: "Menekuk kedua siku ke atas mendekati bahu (bicep curl) saat melangkah keluar, lalu meluruskan kembali ke bawah saat merapat.",
+          phaseLabels: [
+            "Langkah kanan ke samping + tekuk kedua siku ke atas (Bicep Curl)",
+            "Kaki kiri merapat + turunkan lengan lurus ke bawah",
+            "Langkah kiri ke samping + tekuk kedua siku ke atas (Bicep Curl)",
+            "Kaki kanan merapat + turunkan lengan lurus ke bawah",
+            "Langkah kanan ke samping + tekuk kedua siku ke atas",
+            "Kaki kiri merapat + turunkan lengan lurus ke bawah",
+            "Langkah kiri ke samping + tekuk kedua siku ke atas",
+            "Kaki kanan merapat bersiap ke hitungan berikutnya"
+          ],
+          getPose: (function () {
+            // 4-beat cycle: step Right (-X) on 1, close on 2, step Left (+X) on 3, close on 4
+            const kf = [
+              { t: 0.0, pose: makePose({ lKnee: 0.14, rKnee: 0.14, lShPitch: 0.12, rShPitch: 0.12, lElbow: 0.16, rElbow: 0.16 }) },
+              { t: 0.45, pose: makePose({ pelvisX: -0.20, rHipRoll: 0.34, rKnee: 0.38, lKnee: 0.16, lShPitch: 0.20, rShPitch: 0.20, lElbow: 1.35, rElbow: 1.35 }) },
+              { t: 1.0, pose: makePose({ pelvisX: -0.36, rHipRoll: 0.26, lHipRoll: 0.24, rKnee: 0.22, lKnee: 0.14, lShPitch: 0.25, rShPitch: 0.25, lElbow: 2.25, rElbow: 2.25 }) },
+              { t: 1.5, pose: makePose({ pelvisX: -0.38, lHipRoll: 0.18, lKnee: 0.44, rKnee: 0.18, lShPitch: 0.18, rShPitch: 0.18, lElbow: 1.15, rElbow: 1.15 }) },
+              { t: 2.0, pose: makePose({ pelvisX: -0.38, rKnee: 0.18, lKnee: 0.22, lAnkle: -0.28, lShPitch: 0.10, rShPitch: 0.10, lElbow: 0.16, rElbow: 0.16 }) },
+              { t: 2.45, pose: makePose({ pelvisX: -0.18, lHipRoll: 0.34, lKnee: 0.38, rKnee: 0.16, lShPitch: 0.20, rShPitch: 0.20, lElbow: 1.35, rElbow: 1.35 }) },
+              { t: 3.0, pose: makePose({ pelvisX: 0.0, lHipRoll: 0.26, rHipRoll: 0.24, lKnee: 0.22, rKnee: 0.14, lShPitch: 0.25, rShPitch: 0.25, lElbow: 2.25, rElbow: 2.25 }) },
+              { t: 3.5, pose: makePose({ pelvisX: 0.02, rHipRoll: 0.18, rKnee: 0.44, lKnee: 0.18, lShPitch: 0.18, rShPitch: 0.18, lElbow: 1.15, rElbow: 1.15 }) },
+              { t: 4.0, pose: makePose({ pelvisX: 0.0, lKnee: 0.14, rKnee: 0.14, rAnkle: -0.22, lShPitch: 0.12, rShPitch: 0.12, lElbow: 0.16, rElbow: 0.16 }) }
+            ];
+            return function (phase) {
+              return interpolateCycle(kf, phase, 4);
+            };
+          })(),
+          floorConfig: { type: "side-single", spanX: 0.38 }
+        },
+
+        /* 3. DOUBLE STEP + OPEN HAND (2x8) */
+        {
+          id: "double_step_open_hand",
+          num: 3,
+          name: "Double Step + Open Hand",
+          kakiName: "Double Step",
+          tanganName: "Open Hand",
+          sets: 2,
+          totalBeats: 16,
+          countLabel: "2×8 Hitungan",
+          defaultYaw: -0.22,
+          kakiDesc: "Melangkah dua langkah berturut-turut ke kanan (buka-rapat-buka-rapat), kemudian dua langkah ke arah kiri.",
+          tanganDesc: "Merentangkan kedua lengan lurus lebar ke samping setinggi bahu (open hand) saat melangkah dan merapatkan di depan dada saat menutup.",
+          phaseLabels: [
+            "Langkah ke-1 ke kanan + rentangkan kedua lengan lebar (Open Hand)",
+            "Kaki kiri merapat + tarik lengan sedikit ke depan dada",
+            "Langkah ke-2 ke kanan + rentangkan kembali kedua lengan lebar",
+            "Kaki kiri merapat sentuh + lengan kembali ke sikap siap",
+            "Langkah ke-1 ke kiri + rentangkan kedua lengan lebar (Open Hand)",
+            "Kaki kanan merapat + tarik lengan sedikit ke depan dada",
+            "Langkah ke-2 ke kiri + rentangkan kembali kedua lengan lebar",
+            "Kaki kanan merapat sentuh di posisi awal"
+          ],
+          getPose: (function () {
+            const kf = [
+              { t: 0.0, pose: makePose({ pelvisX: 0.34, lKnee: 0.14, rKnee: 0.14, lShPitch: 0.85, rShPitch: 0.85, lElbow: 1.25, rElbow: 1.25 }) },
+              // Right step 1 (-X)
+              { t: 0.5, pose: makePose({ pelvisX: 0.18, rHipRoll: 0.32, rKnee: 0.38, lShPitch: 0.35, rShPitch: 0.35, lShRoll: 1.10, rShRoll: 1.10, lElbow: 0.45, rElbow: 0.45 }) },
+              { t: 1.0, pose: makePose({ pelvisX: 0.02, rHipRoll: 0.24, lHipRoll: 0.24, rKnee: 0.20, lShPitch: 0.14, rShPitch: 0.14, lShRoll: 1.54, rShRoll: 1.54, lElbow: 0.08, rElbow: 0.08 }) },
+              { t: 1.5, pose: makePose({ pelvisX: 0.0, lHipRoll: 0.18, lKnee: 0.42, lShPitch: 0.70, rShPitch: 0.70, lShRoll: 0.55, rShRoll: 0.55, lElbow: 0.90, rElbow: 0.90 }) },
+              { t: 2.0, pose: makePose({ pelvisX: 0.0, lKnee: 0.18, rKnee: 0.18, lShPitch: 0.92, rShPitch: 0.92, lShRoll: 0.16, rShRoll: 0.16, lElbow: 1.30, rElbow: 1.30 }) },
+              // Right step 2 (-X)
+              { t: 2.5, pose: makePose({ pelvisX: -0.18, rHipRoll: 0.32, rKnee: 0.38, lShPitch: 0.35, rShPitch: 0.35, lShRoll: 1.10, rShRoll: 1.10, lElbow: 0.45, rElbow: 0.45 }) },
+              { t: 3.0, pose: makePose({ pelvisX: -0.34, rHipRoll: 0.24, lHipRoll: 0.24, rKnee: 0.20, lShPitch: 0.14, rShPitch: 0.14, lShRoll: 1.54, rShRoll: 1.54, lElbow: 0.08, rElbow: 0.08 }) },
+              { t: 3.5, pose: makePose({ pelvisX: -0.34, lHipRoll: 0.18, lKnee: 0.42, lShPitch: 0.70, rShPitch: 0.70, lShRoll: 0.55, rShRoll: 0.55, lElbow: 0.90, rElbow: 0.90 }) },
+              { t: 4.0, pose: makePose({ pelvisX: -0.34, rKnee: 0.18, lKnee: 0.22, lAnkle: -0.25, lShPitch: 0.92, rShPitch: 0.92, lShRoll: 0.16, rShRoll: 0.16, lElbow: 1.30, rElbow: 1.30 }) },
+              // Left step 1 (+X)
+              { t: 4.5, pose: makePose({ pelvisX: -0.18, lHipRoll: 0.32, lKnee: 0.38, lShPitch: 0.35, rShPitch: 0.35, lShRoll: 1.10, rShRoll: 1.10, lElbow: 0.45, rElbow: 0.45 }) },
+              { t: 5.0, pose: makePose({ pelvisX: -0.02, lHipRoll: 0.24, rHipRoll: 0.24, lKnee: 0.20, lShPitch: 0.14, rShPitch: 0.14, lShRoll: 1.54, rShRoll: 1.54, lElbow: 0.08, rElbow: 0.08 }) },
+              { t: 5.5, pose: makePose({ pelvisX: 0.0, rHipRoll: 0.18, rKnee: 0.42, lShPitch: 0.70, rShPitch: 0.70, lShRoll: 0.55, rShRoll: 0.55, lElbow: 0.90, rElbow: 0.90 }) },
+              { t: 6.0, pose: makePose({ pelvisX: 0.0, lKnee: 0.18, rKnee: 0.18, lShPitch: 0.92, rShPitch: 0.92, lShRoll: 0.16, rShRoll: 0.16, lElbow: 1.30, rElbow: 1.30 }) },
+              // Left step 2 (+X)
+              { t: 6.5, pose: makePose({ pelvisX: 0.18, lHipRoll: 0.32, lKnee: 0.38, lShPitch: 0.35, rShPitch: 0.35, lShRoll: 1.10, rShRoll: 1.10, lElbow: 0.45, rElbow: 0.45 }) },
+              { t: 7.0, pose: makePose({ pelvisX: 0.34, lHipRoll: 0.24, rHipRoll: 0.24, lKnee: 0.20, lShPitch: 0.14, rShPitch: 0.14, lShRoll: 1.54, rShRoll: 1.54, lElbow: 0.08, rElbow: 0.08 }) },
+              { t: 7.5, pose: makePose({ pelvisX: 0.34, rHipRoll: 0.18, rKnee: 0.42, lShPitch: 0.70, rShPitch: 0.70, lShRoll: 0.55, rShRoll: 0.55, lElbow: 0.90, rElbow: 0.90 }) },
+              { t: 8.0, pose: makePose({ pelvisX: 0.34, lKnee: 0.14, rKnee: 0.14, rAnkle: -0.22, lShPitch: 0.85, rShPitch: 0.85, lElbow: 1.25, rElbow: 1.25 }) }
+            ];
+            return function (phase) {
+              return interpolateCycle(kf, phase, 8);
+            };
+          })(),
+          floorConfig: { type: "side-double", spanX: 0.34 }
+        },
+
+        /* 4. V-STEP + FLEX-EX (2x8) */
+        {
+          id: "v_step_flex_ex",
+          num: 4,
+          name: "V-Step + Flex-Ex",
+          kakiName: "V-Step",
+          tanganName: "Flex-Ex",
+          sets: 2,
+          totalBeats: 16,
+          countLabel: "2×8 Hitungan",
+          defaultYaw: -0.34,
+          kakiDesc: "Melangkah serong depan kanan dan kiri membentuk huruf 'V', lalu kembali mundur rapat ke posisi titik awal.",
+          tanganDesc: "Menekuk kedua siku (Flexion) ke arah bahu lalu meluruskan kedua lengan ke depan (Extension) selaras langkah huruf V.",
+          phaseLabels: [
+            "Kaki kiri serong depan kiri + tekuk siku ke bahu (Flex)",
+            "Kaki kanan serong depan kanan (buka V) + luruskan lengan ke depan (Ex)",
+            "Tarik kaki kiri mundur ke tengah + tekuk kembali siku (Flex)",
+            "Rapatkan kaki kanan + luruskan lengan ke bawah (Ex)",
+            "Kaki kanan serong depan kanan + tekuk siku ke bahu (Flex)",
+            "Kaki kiri serong depan kiri (buka V) + luruskan lengan ke depan (Ex)",
+            "Tarik kaki kanan mundur ke tengah + tekuk kembali siku (Flex)",
+            "Rapatkan kaki kiri kembali ke sikap awal"
+          ],
+          getPose: (function () {
+            const kf = [
+              { t: 0.0, pose: makePose({ lShPitch: 0.12, rShPitch: 0.12, lElbow: 0.12, rElbow: 0.12 }) },
+              { t: 0.45, pose: makePose({ pelvisX: 0.10, pelvisZ: 0.16, lHipPitch: 0.45, lHipRoll: 0.34, lKnee: 0.56, lShPitch: 0.45, rShPitch: 0.45, lElbow: 1.45, rElbow: 1.45 }) },
+              { t: 1.0, pose: makePose({ pelvisX: 0.16, pelvisZ: 0.28, lHipPitch: 0.36, lHipRoll: 0.24, rHipPitch: -0.22, lKnee: 0.18, rKnee: 0.16, lShPitch: 0.65, rShPitch: 0.65, lElbow: 2.05, rElbow: 2.05 }) },
+              { t: 1.45, pose: makePose({ pelvisX: 0.06, pelvisZ: 0.36, lHipPitch: 0.18, lHipRoll: 0.36, rHipPitch: 0.44, rHipRoll: 0.42, rKnee: 0.54, lKnee: 0.20, lShPitch: 1.15, rShPitch: 1.15, lElbow: 0.90, rElbow: 0.90 }) },
+              { t: 2.0, pose: makePose({ pelvisX: 0.0, pelvisZ: 0.42, lHipPitch: 0.05, rHipPitch: 0.05, lHipRoll: 0.38, rHipRoll: 0.38, lKnee: 0.22, rKnee: 0.22, lShPitch: 1.52, rShPitch: 1.52, lShRoll: 0.28, rShRoll: 0.28, lElbow: 0.08, rElbow: 0.08 }) },
+              { t: 2.45, pose: makePose({ pelvisX: -0.06, pelvisZ: 0.24, lHipPitch: -0.22, lHipRoll: 0.14, lKnee: 0.52, rHipRoll: 0.32, rHipPitch: 0.22, lShPitch: 0.95, rShPitch: 0.95, lElbow: 1.45, rElbow: 1.45 }) },
+              { t: 3.0, pose: makePose({ pelvisX: -0.06, pelvisZ: 0.12, lHipPitch: -0.18, rHipPitch: 0.26, lHipRoll: 0.10, rHipRoll: 0.28, lKnee: 0.16, rKnee: 0.18, lShPitch: 0.55, rShPitch: 0.55, lElbow: 2.05, rElbow: 2.05 }) },
+              { t: 3.45, pose: makePose({ pelvisX: 0.0, pelvisZ: 0.04, rHipPitch: -0.10, rHipRoll: 0.18, rKnee: 0.48, lKnee: 0.16, lShPitch: 0.28, rShPitch: 0.28, lElbow: 0.85, rElbow: 0.85 }) },
+              { t: 4.0, pose: makePose({ pelvisX: 0.0, pelvisZ: 0.0, lKnee: 0.14, rKnee: 0.14, lShPitch: 0.12, rShPitch: 0.12, lElbow: 0.12, rElbow: 0.12 }) },
+
+              // R-lead V-Step + Flex-Ex
+              { t: 4.45, pose: makePose({ pelvisX: -0.10, pelvisZ: 0.16, rHipPitch: 0.45, rHipRoll: 0.34, rKnee: 0.56, lShPitch: 0.45, rShPitch: 0.45, lElbow: 1.45, rElbow: 1.45 }) },
+              { t: 5.0, pose: makePose({ pelvisX: -0.16, pelvisZ: 0.28, rHipPitch: 0.36, rHipRoll: 0.24, lHipPitch: -0.22, rKnee: 0.18, lKnee: 0.16, lShPitch: 0.65, rShPitch: 0.65, lElbow: 2.05, rElbow: 2.05 }) },
+              { t: 5.45, pose: makePose({ pelvisX: -0.06, pelvisZ: 0.36, rHipPitch: 0.18, rHipRoll: 0.36, lHipPitch: 0.44, lHipRoll: 0.42, lKnee: 0.54, rKnee: 0.20, lShPitch: 1.15, rShPitch: 1.15, lElbow: 0.90, rElbow: 0.90 }) },
+              { t: 6.0, pose: makePose({ pelvisX: 0.0, pelvisZ: 0.42, lHipPitch: 0.05, rHipPitch: 0.05, lHipRoll: 0.38, rHipRoll: 0.38, lKnee: 0.22, rKnee: 0.22, lShPitch: 1.52, rShPitch: 1.52, lShRoll: 0.28, rShRoll: 0.28, lElbow: 0.08, rElbow: 0.08 }) },
+              { t: 6.45, pose: makePose({ pelvisX: 0.06, pelvisZ: 0.24, rHipPitch: -0.22, rHipRoll: 0.14, rKnee: 0.52, lHipRoll: 0.32, lHipPitch: 0.22, lShPitch: 0.95, rShPitch: 0.95, lElbow: 1.45, rElbow: 1.45 }) },
+              { t: 7.0, pose: makePose({ pelvisX: 0.06, pelvisZ: 0.12, rHipPitch: -0.18, lHipPitch: 0.26, rHipRoll: 0.10, lHipRoll: 0.28, rKnee: 0.16, lKnee: 0.18, lShPitch: 0.55, rShPitch: 0.55, lElbow: 2.05, rElbow: 2.05 }) },
+              { t: 7.45, pose: makePose({ pelvisX: 0.0, pelvisZ: 0.04, lHipPitch: -0.10, lHipRoll: 0.18, lKnee: 0.48, rKnee: 0.16, lShPitch: 0.28, rShPitch: 0.28, lElbow: 0.85, rElbow: 0.85 }) },
+              { t: 8.0, pose: makePose({ pelvisX: 0.0, pelvisZ: 0.0, lShPitch: 0.12, rShPitch: 0.12, lElbow: 0.12, rElbow: 0.12 }) }
+            ];
+            return function (phase) {
+              return interpolateCycle(kf, phase, 8);
+            };
+          })(),
+          floorConfig: { type: "vstep", widthX: 0.36, forwardZ: 0.44 }
+        },
+
+        /* 5. HEEL TOUCH + SHOULDER PRESS UP (2x8) */
+        {
+          id: "heel_touch_shoulder_press",
+          num: 5,
+          name: "Heel Touch + Shoulder Press Up",
+          kakiName: "Heel Touch",
+          tanganName: "Shoulder Press Up",
+          sets: 2,
+          totalBeats: 16,
+          countLabel: "2×8 Hitungan",
+          defaultYaw: -0.52,
+          kakiDesc: "Menyentuhkan tumit kaki kanan dan kiri ke depan secara bergantian (ujung jari kaki terangkat) lalu kembali rapat.",
+          tanganDesc: "Mendorong kedua lengan dari posisi samping bahu lurus vertikal ke atas kepala (shoulder press up) setiap kali tumit menyentuh lantai.",
+          phaseLabels: [
+            "Sentuhkan tumit kanan ke depan + dorong kedua lengan lurus ke atas",
+            "Tarik kaki kanan rapat + turunkan kedua tangan ke bahu",
+            "Sentuhkan tumit kiri ke depan + dorong kedua lengan lurus ke atas",
+            "Tarik kaki kiri rapat + turunkan kedua tangan ke bahu",
+            "Sentuhkan tumit kanan ke depan + dorong kedua lengan ke atas",
+            "Tarik kaki kanan rapat + turunkan kedua tangan ke bahu",
+            "Sentuhkan tumit kiri ke depan + dorong kedua lengan ke atas",
+            "Tarik kaki kiri rapat bersiap ke hitungan berikutnya"
+          ],
+          getPose: (function () {
+            const kf = [
+              { t: 0.0, pose: makePose({ lKnee: 0.16, rKnee: 0.16, lShPitch: 1.15, rShPitch: 1.15, lShYaw: 1.10, rShYaw: 1.10, lElbow: 1.65, rElbow: 1.65 }) },
+              // Beat 1: Right heel touch forward + Press UP
+              { t: 0.5, pose: makePose({ pelvisZ: 0.04, rHipPitch: 0.52, rKnee: 0.25, rAnkle: 0.45, lKnee: 0.22, lShPitch: 2.25, rShPitch: 2.25, lShRoll: 0.35, rShRoll: 0.35, lShYaw: 0.60, rShYaw: 0.60, lElbow: 0.80, rElbow: 0.80 }) },
+              { t: 1.0, pose: makePose({ pelvisZ: 0.06, rHipPitch: 0.56, rKnee: 0.04, rAnkle: 0.62, lKnee: 0.24, lShPitch: 3.06, rShPitch: 3.06, lShRoll: 0.16, rShRoll: 0.16, lElbow: 0.06, rElbow: 0.06 }) },
+              // Beat 2: Close + rack at shoulders
+              { t: 1.5, pose: makePose({ pelvisZ: 0.02, rHipPitch: 0.22, rKnee: 0.42, lKnee: 0.18, lShPitch: 2.05, rShPitch: 2.05, lShYaw: 0.70, rShYaw: 0.70, lElbow: 0.90, rElbow: 0.90 }) },
+              { t: 2.0, pose: makePose({ lKnee: 0.20, rKnee: 0.20, lShPitch: 1.15, rShPitch: 1.15, lShYaw: 1.10, rShYaw: 1.10, lElbow: 1.65, rElbow: 1.65 }) },
+              // Beat 3: Left heel touch forward + Press UP
+              { t: 2.5, pose: makePose({ pelvisZ: 0.04, lHipPitch: 0.52, lKnee: 0.25, lAnkle: 0.45, rKnee: 0.22, lShPitch: 2.25, rShPitch: 2.25, lShRoll: 0.35, rShRoll: 0.35, lShYaw: 0.60, rShYaw: 0.60, lElbow: 0.80, rElbow: 0.80 }) },
+              { t: 3.0, pose: makePose({ pelvisZ: 0.06, lHipPitch: 0.56, lKnee: 0.04, lAnkle: 0.62, rKnee: 0.24, lShPitch: 3.06, rShPitch: 3.06, lShRoll: 0.16, rShRoll: 0.16, lElbow: 0.06, rElbow: 0.06 }) },
+              // Beat 4: Close + rack
+              { t: 3.5, pose: makePose({ pelvisZ: 0.02, lHipPitch: 0.22, lKnee: 0.42, rKnee: 0.18, lShPitch: 2.05, rShPitch: 2.05, lShYaw: 0.70, rShYaw: 0.70, lElbow: 0.90, rElbow: 0.90 }) },
+              { t: 4.0, pose: makePose({ lKnee: 0.16, rKnee: 0.16, lShPitch: 1.15, rShPitch: 1.15, lShYaw: 1.10, rShYaw: 1.10, lElbow: 1.65, rElbow: 1.65 }) }
+            ];
+            return function (phase) {
+              return interpolateCycle(kf, phase, 4);
+            };
+          })(),
+          floorConfig: { type: "heel-touch", forwardZ: 0.46 }
+        },
+
+        /* 6. TOE TOUCH + ARM SWING (2x8) */
+        {
+          id: "toe_touch_arm_swing",
+          num: 6,
+          name: "Toe Touch + Arm Swing",
+          kakiName: "Toe Touch",
+          tanganName: "Arm Swing",
+          sets: 2,
+          totalBeats: 16,
+          countLabel: "2×8 Hitungan",
+          defaultYaw: -0.45,
+          kakiDesc: "Menyentuhkan ujung jari kaki ke samping/belakang secara bergantian (tumit terangkat) lalu kembali rapat.",
+          tanganDesc: "Mengayunkan kedua lengan berirama ke depan-atas saat ujung jari kaki menyentuh lantai dan mengayun kembali ke samping/belakang.",
+          phaseLabels: [
+            "Sentuhkan ujung kaki kanan ke belakang-samping + ayun lengan ke depan",
+            "Tarik kaki kanan rapat + ayun kedua lengan ke belakang",
+            "Sentuhkan ujung kaki kiri ke belakang-samping + ayun lengan ke depan",
+            "Tarik kaki kiri rapat + ayun kedua lengan ke belakang",
+            "Sentuhkan ujung kaki kanan ke belakang-samping + ayun lengan ke depan",
+            "Tarik kaki kanan rapat + ayun kedua lengan ke belakang",
+            "Sentuhkan ujung kaki kiri ke belakang-samping + ayun lengan ke depan",
+            "Tarik kaki kiri rapat bersiap ke hitungan berikutnya"
+          ],
+          getPose: (function () {
+            const kf = [
+              { t: 0.0, pose: makePose({ lKnee: 0.16, rKnee: 0.16, lShPitch: -0.35, rShPitch: -0.35, lElbow: 0.25, rElbow: 0.25 }) },
+              // Beat 1: Right toe touch back-side + Arm Swing forward
+              { t: 0.5, pose: makePose({ rHipPitch: -0.35, rHipRoll: 0.26, rKnee: 0.35, rAnkle: -0.45, lKnee: 0.26, lShPitch: 0.60, rShPitch: 0.60, lElbow: 0.22, rElbow: 0.22 }) },
+              { t: 1.0, pose: makePose({ torsoLean: 0.08, rHipPitch: -0.46, rHipRoll: 0.34, rKnee: 0.14, rAnkle: -0.68, lKnee: 0.22, lShPitch: 1.48, rShPitch: 1.48, lElbow: 0.15, rElbow: 0.15 }) },
+              // Beat 2: Close + Arm swing back
+              { t: 1.5, pose: makePose({ rHipPitch: -0.18, rKnee: 0.40, lKnee: 0.24, lShPitch: 0.35, rShPitch: 0.35, lElbow: 0.25, rElbow: 0.25 }) },
+              { t: 2.0, pose: makePose({ lKnee: 0.22, rKnee: 0.22, lShPitch: -0.68, rShPitch: -0.68, lElbow: 0.20, rElbow: 0.20 }) },
+              // Beat 3: Left toe touch back-side + Arm Swing forward
+              { t: 2.5, pose: makePose({ lHipPitch: -0.35, lHipRoll: 0.26, lKnee: 0.35, lAnkle: -0.45, rKnee: 0.26, lShPitch: 0.60, rShPitch: 0.60, lElbow: 0.22, rElbow: 0.22 }) },
+              { t: 3.0, pose: makePose({ torsoLean: 0.08, lHipPitch: -0.46, lHipRoll: 0.34, lKnee: 0.14, lAnkle: -0.68, rKnee: 0.22, lShPitch: 1.48, rShPitch: 1.48, lElbow: 0.15, rElbow: 0.15 }) },
+              // Beat 4: Close + Arm swing back
+              { t: 3.5, pose: makePose({ lHipPitch: -0.18, lKnee: 0.40, rKnee: 0.24, lShPitch: 0.35, rShPitch: 0.35, lElbow: 0.25, rElbow: 0.25 }) },
+              { t: 4.0, pose: makePose({ lKnee: 0.16, rKnee: 0.16, lShPitch: -0.35, rShPitch: -0.35, lElbow: 0.25, rElbow: 0.25 }) }
+            ];
+            return function (phase) {
+              return interpolateCycle(kf, phase, 4);
+            };
+          })(),
+          floorConfig: { type: "toe-touch", backZ: -0.38, sideX: 0.32 }
+        },
+
+        /* 7. KNEE UP + PUMPING (2x8) */
+        {
+          id: "knee_up_pumping",
+          num: 7,
+          name: "Knee Up + Pumping",
+          kakiName: "Knee Up",
+          tanganName: "Pumping",
+          sets: 2,
+          totalBeats: 16,
+          countLabel: "2×8 Hitungan",
+          defaultYaw: -0.52,
+          kakiDesc: "Mengangkat salah satu lutut tinggi hingga sejajar pinggul secara bergantian kanan dan kiri, lalu menapak kembali.",
+          tanganDesc: "Memompa kedua lengan dengan siku tertekuk ke arah bawah/samping badan bertenaga setiap kali lutut terangkat.",
+          phaseLabels: [
+            "Angkat lutut kanan setinggi pinggul + pompa kedua lengan ke bawah",
+            "Turunkan kaki kanan menapak + tarik lengan ke posisi siap dada",
+            "Angkat lutut kiri setinggi pinggul + pompa kedua lengan ke bawah",
+            "Turunkan kaki kiri menapak + tarik lengan ke posisi siap dada",
+            "Angkat lutut kanan setinggi pinggul + pompa kedua lengan ke bawah",
+            "Turunkan kaki kanan menapak + tarik lengan ke posisi siap dada",
+            "Angkat lutut kiri setinggi pinggul + pompa kedua lengan ke bawah",
+            "Turunkan kaki kiri menapak bersiap ke hitungan berikutnya"
+          ],
+          getPose: (function () {
+            const kf = [
+              { t: 0.0, pose: makePose({ lKnee: 0.16, rKnee: 0.16, lShPitch: 0.85, rShPitch: 0.85, lShRoll: 0.22, rShRoll: 0.22, lElbow: 1.65, rElbow: 1.65 }) },
+              // Beat 1: Right Knee Up + Pump down!
+              { t: 0.5, pose: makePose({ rHipPitch: 1.05, rKnee: 1.25, rAnkle: -0.30, lKnee: 0.12, lShPitch: 0.35, rShPitch: 0.35, lShRoll: 0.28, rShRoll: 0.28, lElbow: 1.10, rElbow: 1.10 }) },
+              { t: 1.0, pose: makePose({ rHipPitch: 1.52, rKnee: 1.65, rAnkle: -0.42, lKnee: 0.10, lShPitch: -0.18, rShPitch: -0.18, lShRoll: 0.26, rShRoll: 0.26, lElbow: 0.38, rElbow: 0.38 }) },
+              // Beat 2: Step down + raise arms back up to chest ready
+              { t: 1.5, pose: makePose({ rHipPitch: 0.45, rKnee: 0.65, lKnee: 0.18, lShPitch: 0.45, rShPitch: 0.45, lElbow: 1.15, rElbow: 1.15 }) },
+              { t: 2.0, pose: makePose({ lKnee: 0.22, rKnee: 0.22, lShPitch: 0.85, rShPitch: 0.85, lShRoll: 0.22, rShRoll: 0.22, lElbow: 1.65, rElbow: 1.65 }) },
+              // Beat 3: Left Knee Up + Pump down!
+              { t: 2.5, pose: makePose({ lHipPitch: 1.05, lKnee: 1.25, lAnkle: -0.30, rKnee: 0.12, lShPitch: 0.35, rShPitch: 0.35, lShRoll: 0.28, rShRoll: 0.28, lElbow: 1.10, rElbow: 1.10 }) },
+              { t: 3.0, pose: makePose({ lHipPitch: 1.52, lKnee: 1.65, lAnkle: -0.42, rKnee: 0.10, lShPitch: -0.18, rShPitch: -0.18, lShRoll: 0.26, rShRoll: 0.26, lElbow: 0.38, rElbow: 0.38 }) },
+              // Beat 4: Step down + ready
+              { t: 3.5, pose: makePose({ lHipPitch: 0.45, lKnee: 0.65, rKnee: 0.18, lShPitch: 0.45, rShPitch: 0.45, lElbow: 1.15, rElbow: 1.15 }) },
+              { t: 4.0, pose: makePose({ lKnee: 0.16, rKnee: 0.16, lShPitch: 0.85, rShPitch: 0.85, lShRoll: 0.22, rShRoll: 0.22, lElbow: 1.65, rElbow: 1.65 }) }
+            ];
+            return function (phase) {
+              return interpolateCycle(kf, phase, 4);
+            };
+          })(),
+          floorConfig: { type: "marching" }
+        },
+
+        /* 8. SINGLE LUNGE + JAB (2x8) */
+        {
+          id: "single_lunge_jab",
+          num: 8,
+          name: "Single Lunge + Jab",
+          kakiName: "Single Lunge",
+          tanganName: "Jab",
+          sets: 2,
+          totalBeats: 16,
+          countLabel: "2×8 Hitungan",
+          defaultYaw: -0.42,
+          kakiDesc: "Melangkah satu kaki lebar ke samping/belakang dengan lutut menekuk (single lunge), lalu kembali ke sikap awal secara bergantian.",
+          tanganDesc: "Melontarkan pukulan lurus ke depan secara bergantian (jab) dengan bahu berputar ringan sementara tangan lain bersiaga di dekat dada.",
+          phaseLabels: [
+            "Lunge ke kanan + lontarkan pukulan Jab tangan kanan ke depan",
+            "Kembali ke posisi tengah + tarik tangan kanan ke posisi jaga",
+            "Lunge ke kiri + lontarkan pukulan Jab tangan kiri ke depan",
+            "Kembali ke posisi tengah + tarik tangan kiri ke posisi jaga",
+            "Lunge ke kanan + lontarkan pukulan Jab tangan kanan ke depan",
+            "Kembali ke posisi tengah + tarik tangan kanan ke posisi jaga",
+            "Lunge ke kiri + lontarkan pukulan Jab tangan kiri ke depan",
+            "Kembali ke sikap awal bersiap ke hitungan berikutnya"
+          ],
+          getPose: (function () {
+            const kf = [
+              { t: 0.0, pose: makePose({ lKnee: 0.18, rKnee: 0.18, lHipRoll: 0.12, rHipRoll: 0.12, lShPitch: 0.90, rShPitch: 0.90, lElbow: 1.85, rElbow: 1.85 }) },
+              // Beat 1: Right Lunge (-X) + Right Jab
+              { t: 0.5, pose: makePose({ pelvisX: -0.18, rHipRoll: 0.38, rKnee: 0.55, lHipRoll: 0.30, lKnee: 0.12, torsoYaw: 0.18, rShPitch: 1.35, rElbow: 0.80, lShPitch: 0.95, lElbow: 1.90 }) },
+              { t: 1.0, pose: makePose({ pelvisX: -0.28, pelvisZ: 0.08, rHipRoll: 0.44, rKnee: 0.72, lHipRoll: 0.36, lKnee: 0.08, torsoLean: 0.12, torsoYaw: 0.28, rShPitch: 1.54, rShRoll: 0.10, rElbow: 0.06, lShPitch: 0.95, lElbow: 1.95 }) },
+              // Beat 2: Return center
+              { t: 1.5, pose: makePose({ pelvisX: -0.12, rHipRoll: 0.24, rKnee: 0.35, torsoYaw: 0.10, rShPitch: 1.15, rElbow: 1.25, lShPitch: 0.90, lElbow: 1.85 }) },
+              { t: 2.0, pose: makePose({ pelvisX: 0.0, lKnee: 0.18, rKnee: 0.18, lHipRoll: 0.12, rHipRoll: 0.12, lShPitch: 0.90, rShPitch: 0.90, lElbow: 1.85, rElbow: 1.85 }) },
+              // Beat 3: Left Lunge (+X) + Left Jab
+              { t: 2.5, pose: makePose({ pelvisX: 0.18, lHipRoll: 0.38, lKnee: 0.55, rHipRoll: 0.30, rKnee: 0.12, torsoYaw: -0.18, lShPitch: 1.35, lElbow: 0.80, rShPitch: 0.95, rElbow: 1.90 }) },
+              { t: 3.0, pose: makePose({ pelvisX: 0.28, pelvisZ: 0.08, lHipRoll: 0.44, lKnee: 0.72, rHipRoll: 0.36, rKnee: 0.08, torsoLean: 0.12, torsoYaw: -0.28, lShPitch: 1.54, lShRoll: 0.10, lElbow: 0.06, rShPitch: 0.95, rElbow: 1.95 }) },
+              // Beat 4: Return center
+              { t: 3.5, pose: makePose({ pelvisX: 0.12, lHipRoll: 0.24, lKnee: 0.35, torsoYaw: -0.10, lShPitch: 1.15, lElbow: 1.25, rShPitch: 0.90, rElbow: 1.85 }) },
+              { t: 4.0, pose: makePose({ pelvisX: 0.0, lKnee: 0.18, rKnee: 0.18, lHipRoll: 0.12, rHipRoll: 0.12, lShPitch: 0.90, rShPitch: 0.90, lElbow: 1.85, rElbow: 1.85 }) }
+            ];
+            return function (phase) {
+              return interpolateCycle(kf, phase, 4);
+            };
+          })(),
+          floorConfig: { type: "lunge-side", spanX: 0.44 }
+        },
+
+        /* 9. DOUBLE LUNGE + CHEST PRESS (2x8) */
+        {
+          id: "double_lunge_chest_press",
+          num: 9,
+          name: "Double Lunge + Chest Press",
+          kakiName: "Double Lunge",
+          tanganName: "Chest Press",
+          sets: 2,
+          totalBeats: 16,
+          countLabel: "2×8 Hitungan",
+          defaultYaw: -0.36,
+          kakiDesc: "Melakukan gerakan lunge menekuk lutut sebanyak dua kali pada satu sisi sebelum berganti ke sisi berlawanan.",
+          tanganDesc: "Mendorong kedua tangan dari depan dada lurus ke depan secara bersamaan (chest press) selaras dengan setiap dorongan lunge.",
+          phaseLabels: [
+            "Lunge kanan ke-1 + dorong kedua tangan lurus ke depan (Chest Press)",
+            "Pegas naik ringan + tarik kedua tangan kembali ke depan dada",
+            "Lunge kanan ke-2 + dorong kembali kedua tangan ke depan dada",
+            "Kembali merapat ke tengah + tangan bersiap di depan dada",
+            "Lunge kiri ke-1 + dorong kedua tangan lurus ke depan (Chest Press)",
+            "Pegas naik ringan + tarik kedua tangan kembali ke depan dada",
+            "Lunge kiri ke-2 + dorong kembali kedua tangan ke depan dada",
+            "Kembali merapat ke tengah bersiap ke hitungan berikutnya"
+          ],
+          getPose: (function () {
+            const kf = [
+              { t: 0.0, pose: makePose({ lKnee: 0.16, rKnee: 0.16, lShPitch: 1.05, rShPitch: 1.05, lShRoll: 0.35, rShRoll: 0.35, lElbow: 1.65, rElbow: 1.65, lElbowIn: 0.55, rElbowIn: 0.55 }) },
+              // Right Lunge 1 + Press 1
+              { t: 1.0, pose: makePose({ pelvisX: -0.26, rHipRoll: 0.40, rKnee: 0.68, lHipRoll: 0.34, lKnee: 0.10, torsoLean: 0.10, lShPitch: 1.50, rShPitch: 1.50, lShRoll: 0.12, rShRoll: 0.12, lElbow: 0.08, rElbow: 0.08 }) },
+              // Bounce up slightly + pull back
+              { t: 2.0, pose: makePose({ pelvisX: -0.22, rHipRoll: 0.34, rKnee: 0.28, lHipRoll: 0.30, lKnee: 0.14, lShPitch: 1.05, rShPitch: 1.05, lShRoll: 0.38, rShRoll: 0.38, lElbow: 1.65, rElbow: 1.65, lElbowIn: 0.55, rElbowIn: 0.55 }) },
+              // Right Lunge 2 + Press 2
+              { t: 3.0, pose: makePose({ pelvisX: -0.30, rHipRoll: 0.44, rKnee: 0.78, lHipRoll: 0.38, lKnee: 0.10, torsoLean: 0.12, lShPitch: 1.50, rShPitch: 1.50, lShRoll: 0.12, rShRoll: 0.12, lElbow: 0.08, rElbow: 0.08 }) },
+              // Return center + pull back
+              { t: 4.0, pose: makePose({ pelvisX: 0.0, lKnee: 0.18, rKnee: 0.18, lShPitch: 1.05, rShPitch: 1.05, lShRoll: 0.35, rShRoll: 0.35, lElbow: 1.65, rElbow: 1.65, lElbowIn: 0.55, rElbowIn: 0.55 }) },
+
+              // Left Lunge 1 + Press 1
+              { t: 5.0, pose: makePose({ pelvisX: 0.26, lHipRoll: 0.40, lKnee: 0.68, rHipRoll: 0.34, rKnee: 0.10, torsoLean: 0.10, lShPitch: 1.50, rShPitch: 1.50, lShRoll: 0.12, rShRoll: 0.12, lElbow: 0.08, rElbow: 0.08 }) },
+              // Bounce up + pull back
+              { t: 6.0, pose: makePose({ pelvisX: 0.22, lHipRoll: 0.34, lKnee: 0.28, rHipRoll: 0.30, rKnee: 0.14, lShPitch: 1.05, rShPitch: 1.05, lShRoll: 0.38, rShRoll: 0.38, lElbow: 1.65, rElbow: 1.65, lElbowIn: 0.55, rElbowIn: 0.55 }) },
+              // Left Lunge 2 + Press 2
+              { t: 7.0, pose: makePose({ pelvisX: 0.30, lHipRoll: 0.44, lKnee: 0.78, rHipRoll: 0.38, rKnee: 0.10, torsoLean: 0.12, lShPitch: 1.50, rShPitch: 1.50, lShRoll: 0.12, rShRoll: 0.12, lElbow: 0.08, rElbow: 0.08 }) },
+              // Return center
+              { t: 8.0, pose: makePose({ pelvisX: 0.0, lKnee: 0.16, rKnee: 0.16, lShPitch: 1.05, rShPitch: 1.05, lShRoll: 0.35, rShRoll: 0.35, lElbow: 1.65, rElbow: 1.65, lElbowIn: 0.55, rElbowIn: 0.55 }) }
+            ];
+            return function (phase) {
+              return interpolateCycle(kf, phase, 8);
+            };
+          })(),
+          floorConfig: { type: "lunge-side", spanX: 0.46 }
+        },
+
+        /* 10. FOR AND BACK + UPRIGHT ROW (2x8) */
+        {
+          id: "for_and_back_upright_row",
+          num: 10,
+          name: "For and Back + Upright Row",
+          kakiName: "For and Back (Forward & Backward)",
+          tanganName: "Upright Row",
+          sets: 2,
+          totalBeats: 16,
+          countLabel: "2×8 Hitungan",
+          defaultYaw: -0.62,
+          kakiDesc: "Melangkah maju ke depan pada hitungan 1–4 kemudian melangkah mundur kembali ke posisi awal pada hitungan 5–8.",
+          tanganDesc: "Menarik kedua tangan dari depan pinggul lurus ke atas hingga depan dada dengan kedua siku mengarah tinggi ke samping atas (upright row).",
+          phaseLabels: [
+            "Langkahkan kaki kiri maju + tarik kedua tangan naik (Upright Row)",
+            "Langkahkan kaki kanan maju + siku terangkat tinggi di depan dada",
+            "Langkahkan kaki kiri maju + turunkan tangan ke depan pinggul",
+            "Rapatkan kaki kanan di posisi depan",
+            "Langkahkan kaki kanan mundur + tarik kedua tangan naik (Upright Row)",
+            "Langkahkan kaki kiri mundur + siku terangkat tinggi di depan dada",
+            "Langkahkan kaki kanan mundur + turunkan tangan ke depan pinggul",
+            "Rapatkan kaki kiri kembali ke posisi awal"
+          ],
+          getPose: (function () {
+            const kf = [
+              { t: 0.0, pose: makePose({ pelvisZ: -0.25, lKnee: 0.14, rKnee: 0.14, lShPitch: 0.30, rShPitch: 0.30, lShRoll: 0.08, rShRoll: 0.08, lElbow: 0.16, rElbow: 0.16, lElbowIn: 0.45, rElbowIn: 0.45 }) },
+              // Forward steps 1-4
+              { t: 0.5, pose: makePose({ pelvisZ: -0.15, lHipPitch: 0.40, lKnee: 0.55, rHipPitch: -0.14, lShPitch: 0.65, rShPitch: 0.65, lShRoll: 0.72, rShRoll: 0.72, lElbow: 0.95, rElbow: 0.95, lElbowIn: 0.75, rElbowIn: 0.75 }) },
+              { t: 1.0, pose: makePose({ pelvisZ: -0.05, lHipPitch: 0.25, rHipPitch: -0.20, lKnee: 0.16, rKnee: 0.18, lShPitch: 0.95, rShPitch: 0.95, lShRoll: 1.28, rShRoll: 1.28, lElbow: 1.55, rElbow: 1.55, lElbowIn: 0.95, rElbowIn: 0.95 }) },
+              { t: 1.5, pose: makePose({ pelvisZ: 0.05, rHipPitch: 0.40, rKnee: 0.55, lHipPitch: -0.14, lShPitch: 0.95, rShPitch: 0.95, lShRoll: 1.28, rShRoll: 1.28, lElbow: 1.55, rElbow: 1.55, lElbowIn: 0.95, rElbowIn: 0.95 }) },
+              { t: 2.0, pose: makePose({ pelvisZ: 0.15, rHipPitch: 0.25, lHipPitch: -0.20, rKnee: 0.16, lKnee: 0.18, lShPitch: 0.95, rShPitch: 0.95, lShRoll: 1.25, rShRoll: 1.25, lElbow: 1.50, rElbow: 1.50, lElbowIn: 0.92, rElbowIn: 0.92 }) },
+              { t: 2.5, pose: makePose({ pelvisZ: 0.24, lHipPitch: 0.36, lKnee: 0.52, rHipPitch: -0.12, lShPitch: 0.60, rShPitch: 0.60, lShRoll: 0.65, rShRoll: 0.65, lElbow: 0.85, rElbow: 0.85, lElbowIn: 0.70, rElbowIn: 0.70 }) },
+              { t: 3.0, pose: makePose({ pelvisZ: 0.32, lHipPitch: 0.22, rHipPitch: -0.18, lKnee: 0.18, rKnee: 0.18, lShPitch: 0.32, rShPitch: 0.32, lShRoll: 0.10, rShRoll: 0.10, lElbow: 0.20, rElbow: 0.20, lElbowIn: 0.45, rElbowIn: 0.45 }) },
+              { t: 3.5, pose: makePose({ pelvisZ: 0.36, rHipPitch: 0.12, rKnee: 0.48, lKnee: 0.18, lShPitch: 0.30, rShPitch: 0.30, lShRoll: 0.08, rShRoll: 0.08, lElbow: 0.16, rElbow: 0.16, lElbowIn: 0.45, rElbowIn: 0.45 }) },
+              { t: 4.0, pose: makePose({ pelvisZ: 0.36, lKnee: 0.18, rKnee: 0.18, lShPitch: 0.30, rShPitch: 0.30, lShRoll: 0.08, rShRoll: 0.08, lElbow: 0.16, rElbow: 0.16, lElbowIn: 0.45, rElbowIn: 0.45 }) },
+
+              // Backward steps 5-8
+              { t: 4.5, pose: makePose({ pelvisZ: 0.24, rHipPitch: -0.32, rKnee: 0.50, lHipPitch: 0.15, lShPitch: 0.65, rShPitch: 0.65, lShRoll: 0.72, rShRoll: 0.72, lElbow: 0.95, rElbow: 0.95, lElbowIn: 0.75, rElbowIn: 0.75 }) },
+              { t: 5.0, pose: makePose({ pelvisZ: 0.12, rHipPitch: -0.22, lHipPitch: 0.24, rKnee: 0.18, lKnee: 0.18, lShPitch: 0.95, rShPitch: 0.95, lShRoll: 1.28, rShRoll: 1.28, lElbow: 1.55, rElbow: 1.55, lElbowIn: 0.95, rElbowIn: 0.95 }) },
+              { t: 5.5, pose: makePose({ pelvisZ: 0.0, lHipPitch: -0.32, lKnee: 0.50, rHipPitch: 0.15, lShPitch: 0.95, rShPitch: 0.95, lShRoll: 1.28, rShRoll: 1.28, lElbow: 1.55, rElbow: 1.55, lElbowIn: 0.95, rElbowIn: 0.95 }) },
+              { t: 6.0, pose: makePose({ pelvisZ: -0.10, lHipPitch: -0.22, rHipPitch: 0.24, lKnee: 0.18, rKnee: 0.18, lShPitch: 0.95, rShPitch: 0.95, lShRoll: 1.25, rShRoll: 1.25, lElbow: 1.50, rElbow: 1.50, lElbowIn: 0.92, rElbowIn: 0.92 }) },
+              { t: 6.5, pose: makePose({ pelvisZ: -0.18, rHipPitch: -0.30, rKnee: 0.48, lHipPitch: 0.14, lShPitch: 0.60, rShPitch: 0.60, lShRoll: 0.65, rShRoll: 0.65, lElbow: 0.85, rElbow: 0.85, lElbowIn: 0.70, rElbowIn: 0.70 }) },
+              { t: 7.0, pose: makePose({ pelvisZ: -0.24, rHipPitch: -0.18, lHipPitch: 0.20, rKnee: 0.18, lKnee: 0.18, lShPitch: 0.32, rShPitch: 0.32, lShRoll: 0.10, rShRoll: 0.10, lElbow: 0.20, rElbow: 0.20, lElbowIn: 0.45, rElbowIn: 0.45 }) },
+              { t: 7.5, pose: makePose({ pelvisZ: -0.25, lHipPitch: -0.12, lKnee: 0.46, rKnee: 0.16, lShPitch: 0.30, rShPitch: 0.30, lShRoll: 0.08, rShRoll: 0.08, lElbow: 0.16, rElbow: 0.16, lElbowIn: 0.45, rElbowIn: 0.45 }) },
+              { t: 8.0, pose: makePose({ pelvisZ: -0.25, lKnee: 0.14, rKnee: 0.14, lShPitch: 0.30, rShPitch: 0.30, lShRoll: 0.08, rShRoll: 0.08, lElbow: 0.16, rElbow: 0.16, lElbowIn: 0.45, rElbowIn: 0.45 }) }
+            ];
+            return function (phase) {
+              return interpolateCycle(kf, phase, 8);
+            };
+          })(),
+          floorConfig: { type: "for-back", minZ: -0.25, maxZ: 0.36 }
+        },
+
+        /* 11. MARCHING (1x8 - PENUTUP / TRANSISI) */
+        {
+          id: "marching_penutup",
+          num: 11,
+          name: "Marching",
+          kakiName: "Marching",
+          tanganName: "Ayunan Lengan Rileks",
+          sets: 1,
+          totalBeats: 8,
+          countLabel: "1×8 Hitungan",
+          defaultYaw: -0.56,
+          kakiDesc: "Jalan di tempat berirama teratur dengan langkah ringan sebagai gerakan transisi maupun penutup rangkaian.",
+          tanganDesc: "Kedua lengan mengayun rileks secara alami berlawanan arah dengan ayunan kaki dengan siku sedikit menekuk.",
+          phaseLabels: [
+            "Angkat kaki kiri rileks + ayun lengan kanan ke depan",
+            "Angkat kaki kanan rileks + ayun lengan kiri ke depan",
+            "Angkat kaki kiri berirama teratur",
+            "Angkat kaki kanan sambil mengatur napas rileks",
+            "Angkat kaki kiri dengan langkah ringan",
+            "Angkat kaki kanan menjaga keselarasan irama",
+            "Angkat kaki kiri bersiap menutup rangkaian",
+            "Turunkan kaki kanan mantap menutup hitungan ke-8"
+          ],
+          getPose: function (phase) {
+            const sub = phase - Math.floor(phase);
+            const isLeft = Math.floor(phase) % 2 === 0;
+            const lift = Math.pow(Math.sin(sub * Math.PI), 0.85);
+            const armWave = Math.sin(phase * Math.PI);
+
+            return makePose({
+              torsoLean: 0.02,
+              torsoYaw: -armWave * 0.07,
+              lHipPitch: isLeft ? lift * 1.15 : -0.02,
+              rHipPitch: !isLeft ? lift * 1.15 : -0.02,
+              lKnee: isLeft ? 0.12 + lift * 1.25 : 0.12,
+              rKnee: !isLeft ? 0.12 + lift * 1.25 : 0.12,
+              lAnkle: isLeft ? -0.25 * lift : 0,
+              rAnkle: !isLeft ? -0.25 * lift : 0,
+              lShPitch: -armWave * 0.50 + 0.12,
+              rShPitch: armWave * 0.50 + 0.12,
+              lShRoll: 0.15,
+              rShRoll: 0.15,
+              lElbow: 0.92,
+              rElbow: 0.92
+            });
+          },
+          floorConfig: { type: "marching" }
+        }
+      ];
+
+      /* ========================================================================
+       * 3. 3D KINEMATIC SKELETON & PROJECTION ENGINE
+       * ======================================================================== */
+      function vAdd(a, b) { return { x: a.x + b.x, y: a.y + b.y, z: a.z + b.z }; }
+      function vSub(a, b) { return { x: a.x - b.x, y: a.y - b.y, z: a.z - b.z }; }
+      function vScale(a, s) { return { x: a.x * s, y: a.y * s, z: a.z * s }; }
+      function vDot(a, b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+      function vNorm(a) {
+        const len = Math.hypot(a.x, a.y, a.z) || 1;
+        return { x: a.x / len, y: a.y / len, z: a.z / len };
+      }
+
+      function rotateYawLocal(v, yawAngle) {
+        // Rotates around local Up (+Y): +yawAngle moves +Z toward +X (side * yaw)
+        const c = Math.cos(yawAngle);
+        const s = Math.sin(yawAngle);
+        return {
+          x: v.x * c + v.z * s,
+          y: v.y,
+          z: -v.x * s + v.z * c
+        };
+      }
+
+      function computeSkeleton(pose) {
+        const hipHalfW = 0.095;
+        const thighLen = 0.42;
+        const shinLen = 0.40;
+        const footLen = 0.16;
+        const heelBack = 0.055;
+        const soleOffset = 0.04;
+
+        const pelvisPos = { x: pose.pelvisX, y: 0.88, z: pose.pelvisZ };
+        const pYaw = pose.pelvisYaw;
+        const pLeft = { x: Math.cos(pYaw), y: 0, z: -Math.sin(pYaw) };
+        const pFwd = { x: Math.sin(pYaw), y: 0, z: Math.cos(pYaw) };
+        const worldUp = { x: 0, y: 1, z: 0 };
+
+        function localToWorld(vec, leftVec, upVec, fwdVec) {
+          return {
+            x: vec.x * leftVec.x + vec.y * upVec.x + vec.z * fwdVec.x,
+            y: vec.x * leftVec.y + vec.y * upVec.y + vec.z * fwdVec.y,
+            z: vec.x * leftVec.z + vec.y * upVec.z + vec.z * fwdVec.z
+          };
+        }
+
+        function buildLeg(side, hipPitch, hipRoll, kneeFlex, anklePitch) {
+          const hip = vAdd(pelvisPos, vScale(pLeft, side * hipHalfW));
+          const thighLocal = vNorm({
+            x: side * Math.sin(hipRoll),
+            y: -Math.cos(hipPitch) * Math.cos(hipRoll),
+            z: Math.sin(hipPitch) * Math.cos(hipRoll)
+          });
+          const knee = vAdd(hip, vScale(localToWorld(thighLocal, pLeft, worldUp, pFwd), thighLen));
+
+          const shinPitch = hipPitch - kneeFlex;
+          const shinLocal = vNorm({
+            x: side * Math.sin(hipRoll),
+            y: -Math.cos(shinPitch) * Math.cos(hipRoll),
+            z: Math.sin(shinPitch) * Math.cos(hipRoll)
+          });
+          const ankle = vAdd(knee, vScale(localToWorld(shinLocal, pLeft, worldUp, pFwd), shinLen));
+
+          const footDirLocal = vNorm({
+            x: side * Math.sin(hipRoll) * 0.20,
+            y: Math.sin(anklePitch),
+            z: Math.cos(anklePitch)
+          });
+          const footDir = localToWorld(footDirLocal, pLeft, worldUp, pFwd);
+          const soleDrop = { x: 0, y: -soleOffset, z: 0 };
+          const heel = vAdd(vSub(ankle, vScale(footDir, heelBack)), soleDrop);
+          const toe = vAdd(vAdd(ankle, vScale(footDir, footLen)), soleDrop);
+
+          return { hip, knee, ankle, heel, toe };
+        }
+
+        const leftLeg = buildLeg(1, pose.lHipPitch, pose.lHipRoll, pose.lKnee, pose.lAnkle);
+        const rightLeg = buildLeg(-1, pose.rHipPitch, pose.rHipRoll, pose.rKnee, pose.rAnkle);
+
+        const tYaw = pYaw + pose.torsoYaw;
+        const uLeft = { x: Math.cos(tYaw), y: 0, z: -Math.sin(tYaw) };
+        const uFwd = { x: Math.sin(tYaw), y: 0, z: Math.cos(tYaw) };
+        const spineDir = vNorm(localToWorld({
+          x: 0,
+          y: Math.cos(pose.torsoLean),
+          z: Math.sin(pose.torsoLean)
+        }, uLeft, worldUp, uFwd));
+
+        const chest = vAdd(pelvisPos, vScale(spineDir, 0.43));
+        const neck = vAdd(pelvisPos, vScale(spineDir, 0.51));
+        const head = vAdd(neck, {
+          x: uFwd.x * Math.sin(pose.headNod) * 0.04,
+          y: 0.145,
+          z: uFwd.z * Math.sin(pose.headNod) * 0.04
+        });
+
+        function buildArm(side, shPitch, shRoll, shYaw, elbowFlex, elbowIn) {
+          const shoulder = vAdd(chest, vScale(uLeft, side * 0.19));
+          const uBase = vNorm({
+            x: side * Math.sin(shRoll),
+            y: -Math.cos(shRoll) * Math.cos(shPitch),
+            z: Math.cos(shRoll) * Math.sin(shPitch)
+          });
+          const fPitch = shPitch + elbowFlex;
+          const fRoll = shRoll * (1 - elbowIn * Math.sin(Math.min(Math.PI, elbowFlex)));
+          const fBase = vNorm({
+            x: side * Math.sin(fRoll) - side * elbowIn * 0.35 * Math.sin(Math.min(Math.PI, elbowFlex)),
+            y: -Math.cos(fRoll) * Math.cos(fPitch),
+            z: Math.cos(fRoll) * Math.sin(fPitch)
+          });
+
+          const uRot = rotateYawLocal(uBase, side * shYaw);
+          const fRot = rotateYawLocal(fBase, side * shYaw);
+
+          const elbow = vAdd(shoulder, vScale(localToWorld(uRot, uLeft, worldUp, uFwd), 0.27));
+          const wrist = vAdd(elbow, vScale(localToWorld(fRot, uLeft, worldUp, uFwd), 0.24));
+          const hand = vAdd(wrist, vScale(localToWorld(fRot, uLeft, worldUp, uFwd), 0.075));
+
+          return { shoulder, elbow, wrist, hand };
+        }
+
+        const leftArm = buildArm(1, pose.lShPitch, pose.lShRoll, pose.lShYaw, pose.lElbow, pose.lElbowIn);
+        const rightArm = buildArm(-1, pose.rShPitch, pose.rShRoll, pose.rShYaw, pose.rElbow, pose.rElbowIn);
+
+        const minFootY = Math.min(leftLeg.heel.y, leftLeg.toe.y, rightLeg.heel.y, rightLeg.toe.y);
+        const shiftY = -minFootY;
+        function shiftPt(pt) { pt.y += shiftY; }
+
+        [pelvisPos, chest, neck, head].forEach(shiftPt);
+        [leftLeg.hip, leftLeg.knee, leftLeg.ankle, leftLeg.heel, leftLeg.toe].forEach(shiftPt);
+        [rightLeg.hip, rightLeg.knee, rightLeg.ankle, rightLeg.heel, rightLeg.toe].forEach(shiftPt);
+        [leftArm.shoulder, leftArm.elbow, leftArm.wrist, leftArm.hand].forEach(shiftPt);
+        [rightArm.shoulder, rightArm.elbow, rightArm.wrist, rightArm.hand].forEach(shiftPt);
+
+        return {
+          pelvis: pelvisPos,
+          chest,
+          neck,
+          head,
+          uLeft,
+          uFwd,
+          pLeft,
+          leftLeg,
+          rightLeg,
+          leftArm,
+          rightArm
+        };
+      }
+
+      function createCamera(yaw, width, height) {
+        const pitch = 0.21;
+        const dist = 4.35;
+        const target = { x: 0, y: 0.90, z: 0.12 };
+
+        const camPos = {
+          x: target.x + dist * Math.sin(yaw) * Math.cos(pitch),
+          y: target.y + dist * Math.sin(pitch) + 0.18,
+          z: target.z + dist * Math.cos(yaw) * Math.cos(pitch)
+        };
+
+        const camFwd = vNorm(vSub(target, camPos));
+        const worldUp = { x: 0, y: 1, z: 0 };
+        const camRight = vNorm({
+          x: camFwd.y * worldUp.z - camFwd.z * worldUp.y,
+          y: camFwd.z * worldUp.x - camFwd.x * worldUp.z,
+          z: camFwd.x * worldUp.y - camFwd.y * worldUp.x
+        });
+        const camUp = vNorm({
+          x: camRight.y * camFwd.z - camRight.z * camFwd.y,
+          y: camRight.z * camFwd.x - camRight.x * camFwd.z,
+          z: camRight.x * camFwd.y - camRight.y * camFwd.x
+        });
+
+        const focal = Math.min(width, height) * 1.48;
+        const cx = width * 0.5;
+        const cy = height * 0.50;
+
+        return function project(pt) {
+          const rel = vSub(pt, camPos);
+          const z = vDot(rel, camFwd);
+          const safeZ = Math.max(0.4, z);
+          const x = vDot(rel, camRight);
+          const y = vDot(rel, camUp);
+          const scale = focal / safeZ;
+          return { x: cx + x * scale, y: cy - y * scale, z, scale };
+        };
+      }
+
+      /* ========================================================================
+       * 4. CANVAS RENDERING (FLOOR, FOOTSTEP PADS, ARROWS, ARTICULATED FIGURE)
+       * ======================================================================== */
+      const COLORS = {
+        left: "#38bdf8",
+        leftDark: "#0284c7",
+        right: "#fb923c",
+        rightDark: "#ea580c",
+        torsoFill: "#e2e8f0",
+        torsoShade: "#94a3b8",
+        outline: "#07101f",
+        jointRing: "#f8fafc",
+        floorLine: "rgba(148, 163, 184, 0.22)",
+        floorBaseline: "rgba(56, 189, 248, 0.45)"
+      };
+
+      function drawFloorAndGuides(ctx, project, movement, beatPhase) {
+        ctx.save();
+        ctx.lineWidth = 1.25;
+        const xLines = [-1.6, -1.2, -0.8, -0.4, 0, 0.4, 0.8, 1.2, 1.6];
+        const zLines = [-1.2, -0.8, -0.4, 0, 0.4, 0.8, 1.2, 1.6];
+
+        for (let i = 0; i < xLines.length; i++) {
+          const p1 = project({ x: xLines[i], y: 0, z: -1.4 });
+          const p2 = project({ x: xLines[i], y: 0, z: 1.8 });
+          ctx.strokeStyle = xLines[i] === 0 ? "rgba(148, 163, 184, 0.30)" : COLORS.floorLine;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+
+        for (let i = 0; i < zLines.length; i++) {
+          const p1 = project({ x: -1.6, y: 0, z: zLines[i] });
+          const p2 = project({ x: 1.6, y: 0, z: zLines[i] });
+          ctx.strokeStyle = COLORS.floorLine;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+
+        const bl1 = project({ x: -1.6, y: 0, z: 0 });
+        const bl2 = project({ x: 1.6, y: 0, z: 0 });
+        ctx.strokeStyle = COLORS.floorBaseline;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(bl1.x, bl1.y);
+        ctx.lineTo(bl2.x, bl2.y);
+        ctx.stroke();
+
+        function drawPad(x, z, color, active) {
+          const c = project({ x, y: 0.005, z });
+          const rx = Math.max(8, 0.095 * c.scale);
+          const ry = Math.max(4, rx * 0.46);
+          ctx.save();
+          ctx.fillStyle = active ? color : "rgba(148, 163, 184, 0.14)";
+          ctx.strokeStyle = color;
+          ctx.lineWidth = active ? 3 : 1.5;
+          ctx.globalAlpha = active ? 0.92 : 0.45;
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function drawArrow3D(x1, y1, z1, x2, y2, z2, color) {
+          const p1 = project({ x: x1, y: y1, z: z1 });
+          const p2 = project({ x: x2, y: y2, z: z2 });
+          const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+          const headLen = 13;
+          ctx.save();
+          ctx.strokeStyle = color;
+          ctx.fillStyle = color;
+          ctx.lineWidth = 3.5;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(p2.x, p2.y);
+          ctx.lineTo(p2.x - headLen * Math.cos(angle - 0.5), p2.y - headLen * Math.sin(angle - 0.5));
+          ctx.lineTo(p2.x - headLen * Math.cos(angle + 0.5), p2.y - headLen * Math.sin(angle + 0.5));
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        const cfg = movement.floorConfig;
+        const beatIdx = Math.floor(beatPhase) % 8;
+
+        if (cfg.type === "marching") {
+          drawPad(0.11, 0, COLORS.left, beatIdx % 2 === 0);
+          drawPad(-0.11, 0, COLORS.right, beatIdx % 2 === 1);
+        } else if (cfg.type === "side-single") {
+          const s = cfg.spanX;
+          drawPad(0.09, 0, COLORS.left, beatIdx % 4 === 2 || beatIdx % 4 === 3);
+          drawPad(-0.09, 0, COLORS.right, beatIdx % 4 === 3);
+          drawPad(-s + 0.09, 0, COLORS.left, beatIdx % 4 === 1);
+          drawPad(-s - 0.09, 0, COLORS.right, beatIdx % 4 === 0 || beatIdx % 4 === 1);
+          if (beatIdx % 4 === 0) drawArrow3D(0, 0.02, 0.16, -s, 0.02, 0.16, COLORS.right);
+          else if (beatIdx % 4 === 2) drawArrow3D(-s, 0.02, 0.16, 0, 0.02, 0.16, COLORS.left);
+        } else if (cfg.type === "side-double") {
+          const s = cfg.spanX;
+          drawPad(s + 0.09, 0, COLORS.left, beatIdx >= 6 || beatIdx === 0);
+          drawPad(0.09, 0, COLORS.left, beatIdx === 1 || beatIdx === 4 || beatIdx === 5);
+          drawPad(-0.09, 0, COLORS.right, beatIdx === 0 || beatIdx === 1 || beatIdx === 5);
+          drawPad(-s - 0.09, 0, COLORS.right, beatIdx === 2 || beatIdx === 3);
+          if (beatIdx < 4) drawArrow3D(s, 0.02, 0.18, -s, 0.02, 0.18, COLORS.right);
+          else drawArrow3D(-s, 0.02, 0.18, s, 0.02, 0.18, COLORS.left);
+        } else if (cfg.type === "vstep") {
+          const c0 = project({ x: 0, y: 0.01, z: 0 });
+          const cL = project({ x: cfg.widthX, y: 0.01, z: cfg.forwardZ });
+          const cR = project({ x: -cfg.widthX, y: 0.01, z: cfg.forwardZ });
+          ctx.strokeStyle = "rgba(34, 211, 238, 0.55)";
+          ctx.lineWidth = 3.5;
+          ctx.setLineDash([8, 6]);
+          ctx.beginPath();
+          ctx.moveTo(cL.x, cL.y);
+          ctx.lineTo(c0.x, c0.y);
+          ctx.lineTo(cR.x, cR.y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          drawPad(0.09, 0, COLORS.left, beatIdx === 2 || beatIdx === 3 || beatIdx === 7);
+          drawPad(-0.09, 0, COLORS.right, beatIdx === 3 || beatIdx === 6 || beatIdx === 7);
+          drawPad(cfg.widthX, cfg.forwardZ, COLORS.left, beatIdx === 0 || beatIdx === 1 || beatIdx === 5);
+          drawPad(-cfg.widthX, cfg.forwardZ, COLORS.right, beatIdx === 1 || beatIdx === 4 || beatIdx === 5);
+        } else if (cfg.type === "heel-touch") {
+          drawPad(0.11, 0, COLORS.left, true);
+          drawPad(-0.11, 0, COLORS.right, true);
+          drawPad(-0.12, cfg.forwardZ, COLORS.right, beatIdx % 4 === 0);
+          drawPad(0.12, cfg.forwardZ, COLORS.left, beatIdx % 4 === 2);
+          if (beatIdx % 4 === 0) drawArrow3D(-0.12, 0.02, 0.08, -0.12, 0.02, cfg.forwardZ - 0.05, COLORS.right);
+          else if (beatIdx % 4 === 2) drawArrow3D(0.12, 0.02, 0.08, 0.12, 0.02, cfg.forwardZ - 0.05, COLORS.left);
+        } else if (cfg.type === "toe-touch") {
+          drawPad(0.11, 0, COLORS.left, true);
+          drawPad(-0.11, 0, COLORS.right, true);
+          drawPad(-cfg.sideX, cfg.backZ, COLORS.right, beatIdx % 4 === 0);
+          drawPad(cfg.sideX, cfg.backZ, COLORS.left, beatIdx % 4 === 2);
+          if (beatIdx % 4 === 0) drawArrow3D(-0.11, 0.02, 0, -cfg.sideX, 0.02, cfg.backZ, COLORS.right);
+          else if (beatIdx % 4 === 2) drawArrow3D(0.11, 0.02, 0, cfg.sideX, 0.02, cfg.backZ, COLORS.left);
+        } else if (cfg.type === "lunge-side") {
+          const s = cfg.spanX;
+          drawPad(0.09, 0, COLORS.left, beatIdx % 4 !== 0);
+          drawPad(-0.09, 0, COLORS.right, beatIdx % 4 !== 2);
+          drawPad(-s, 0.08, COLORS.right, beatIdx <= 3);
+          drawPad(s, 0.08, COLORS.left, beatIdx >= 4);
+        } else if (cfg.type === "for-back") {
+          drawPad(0.10, cfg.minZ, COLORS.left, beatIdx >= 6 || beatIdx === 0);
+          drawPad(-0.10, cfg.minZ, COLORS.right, beatIdx >= 6 || beatIdx === 0);
+          drawPad(0.10, cfg.maxZ, COLORS.left, beatIdx >= 2 && beatIdx <= 4);
+          drawPad(-0.10, cfg.maxZ, COLORS.right, beatIdx >= 2 && beatIdx <= 4);
+          if (beatIdx < 4) drawArrow3D(0, 0.02, cfg.minZ, 0, 0.02, cfg.maxZ, "#22d3ee");
+          else drawArrow3D(0, 0.02, cfg.maxZ, 0, 0.02, cfg.minZ, "#fbbf24");
+        }
+
+        ctx.restore();
+      }
+
+      function drawCapsuleSegment(ctx, p1, p2, radiusPx, fillColor) {
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        ctx.strokeStyle = COLORS.outline;
+        ctx.lineWidth = radiusPx * 2 + 4;
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+
+        ctx.strokeStyle = fillColor;
+        ctx.lineWidth = radiusPx * 2;
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(255,255,255,0.22)";
+        ctx.lineWidth = Math.max(2, radiusPx * 0.45);
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawJointDot(ctx, p, radiusPx, fillColor) {
+        ctx.save();
+        ctx.fillStyle = fillColor;
+        ctx.strokeStyle = COLORS.outline;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, radiusPx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawSkeleton(ctx, project, skel) {
+        const P = {
+          pelvis: project(skel.pelvis),
+          chest: project(skel.chest),
+          neck: project(skel.neck),
+          head: project(skel.head),
+          lHip: project(skel.leftLeg.hip),
+          lKnee: project(skel.leftLeg.knee),
+          lAnkle: project(skel.leftLeg.ankle),
+          lHeel: project(skel.leftLeg.heel),
+          lToe: project(skel.leftLeg.toe),
+          rHip: project(skel.rightLeg.hip),
+          rKnee: project(skel.rightLeg.knee),
+          rAnkle: project(skel.rightLeg.ankle),
+          rHeel: project(skel.rightLeg.heel),
+          rToe: project(skel.rightLeg.toe),
+          lSh: project(skel.leftArm.shoulder),
+          lEl: project(skel.leftArm.elbow),
+          lWr: project(skel.leftArm.wrist),
+          lHa: project(skel.leftArm.hand),
+          rSh: project(skel.rightArm.shoulder),
+          rEl: project(skel.rightArm.elbow),
+          rWr: project(skel.rightArm.wrist),
+          rHa: project(skel.rightArm.hand)
+        };
+
+        const shPelvis = project({ x: skel.pelvis.x, y: 0.002, z: skel.pelvis.z });
+        const shRx = Math.max(24, 0.24 * shPelvis.scale);
+        ctx.save();
+        ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
+        ctx.beginPath();
+        ctx.ellipse(shPelvis.x, shPelvis.y, shRx, shRx * 0.36, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        const parts = [
+          {
+            z: (P.lHip.z + P.lKnee.z) * 0.5,
+            draw: () => {
+              drawCapsuleSegment(ctx, P.lHip, P.lKnee, Math.max(7, 0.036 * P.lHip.scale), COLORS.left);
+              drawJointDot(ctx, P.lHip, Math.max(5, 0.025 * P.lHip.scale), COLORS.jointRing);
+            }
+          },
+          {
+            z: (P.lKnee.z + P.lAnkle.z) * 0.5,
+            draw: () => {
+              drawCapsuleSegment(ctx, P.lKnee, P.lAnkle, Math.max(6, 0.030 * P.lKnee.scale), COLORS.left);
+              drawCapsuleSegment(ctx, P.lHeel, P.lToe, Math.max(5.5, 0.026 * P.lAnkle.scale), COLORS.leftDark);
+              drawJointDot(ctx, P.lKnee, Math.max(5.5, 0.027 * P.lKnee.scale), COLORS.jointRing);
+              drawJointDot(ctx, P.lAnkle, Math.max(4.5, 0.020 * P.lAnkle.scale), COLORS.jointRing);
+            }
+          },
+          {
+            z: (P.rHip.z + P.rKnee.z) * 0.5,
+            draw: () => {
+              drawCapsuleSegment(ctx, P.rHip, P.rKnee, Math.max(7, 0.036 * P.rHip.scale), COLORS.right);
+              drawJointDot(ctx, P.rHip, Math.max(5, 0.025 * P.rHip.scale), COLORS.jointRing);
+            }
+          },
+          {
+            z: (P.rKnee.z + P.rAnkle.z) * 0.5,
+            draw: () => {
+              drawCapsuleSegment(ctx, P.rKnee, P.rAnkle, Math.max(6, 0.030 * P.rKnee.scale), COLORS.right);
+              drawCapsuleSegment(ctx, P.rHeel, P.rToe, Math.max(5.5, 0.026 * P.rAnkle.scale), COLORS.rightDark);
+              drawJointDot(ctx, P.rKnee, Math.max(5.5, 0.027 * P.rKnee.scale), COLORS.jointRing);
+              drawJointDot(ctx, P.rAnkle, Math.max(4.5, 0.020 * P.rAnkle.scale), COLORS.jointRing);
+            }
+          },
+          {
+            z: (P.pelvis.z + P.chest.z) * 0.5,
+            draw: () => {
+              drawCapsuleSegment(ctx, P.lHip, P.rHip, Math.max(6, 0.030 * P.pelvis.scale), COLORS.torsoShade);
+
+              ctx.save();
+              ctx.fillStyle = COLORS.torsoFill;
+              ctx.strokeStyle = COLORS.outline;
+              ctx.lineWidth = 3;
+              ctx.lineJoin = "round";
+              ctx.beginPath();
+              ctx.moveTo(P.lSh.x, P.lSh.y);
+              ctx.lineTo(P.rSh.x, P.rSh.y);
+              ctx.lineTo(P.rHip.x, P.rHip.y);
+              ctx.lineTo(P.lHip.x, P.lHip.y);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+
+              ctx.strokeStyle = "rgba(15, 23, 42, 0.24)";
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(P.chest.x, P.chest.y);
+              ctx.lineTo(P.pelvis.x, P.pelvis.y);
+              ctx.stroke();
+              ctx.restore();
+
+              drawCapsuleSegment(ctx, P.chest, P.neck, Math.max(5, 0.024 * P.neck.scale), COLORS.torsoShade);
+
+              const headR = Math.max(12, 0.092 * P.head.scale);
+              ctx.save();
+              ctx.fillStyle = COLORS.torsoFill;
+              ctx.strokeStyle = COLORS.outline;
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.arc(P.head.x, P.head.y, headR, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+
+              const facePt = project(vAdd(skel.head, vScale(skel.uFwd, 0.075)));
+              const eyeL = project(vAdd(vAdd(skel.head, vScale(skel.uFwd, 0.072)), vScale(skel.uLeft, 0.032)));
+              const eyeR = project(vAdd(vAdd(skel.head, vScale(skel.uFwd, 0.072)), vScale(skel.uLeft, -0.032)));
+              if (facePt.z <= P.head.z + 0.015) {
+                ctx.fillStyle = "#0f172a";
+                const eyeR_px = Math.max(2, headR * 0.15);
+                ctx.beginPath();
+                ctx.arc(eyeL.x, eyeL.y, eyeR_px, 0, Math.PI * 2);
+                ctx.arc(eyeR.x, eyeR.y, eyeR_px, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.restore();
+            }
+          },
+          {
+            z: (P.lSh.z + P.lEl.z) * 0.5,
+            draw: () => {
+              drawCapsuleSegment(ctx, P.lSh, P.lEl, Math.max(5.5, 0.027 * P.lSh.scale), COLORS.left);
+              drawJointDot(ctx, P.lSh, Math.max(5, 0.025 * P.lSh.scale), COLORS.jointRing);
+            }
+          },
+          {
+            z: (P.lEl.z + P.lHa.z) * 0.5,
+            draw: () => {
+              drawCapsuleSegment(ctx, P.lEl, P.lWr, Math.max(5, 0.023 * P.lEl.scale), COLORS.left);
+              drawJointDot(ctx, P.lEl, Math.max(4.5, 0.022 * P.lEl.scale), COLORS.jointRing);
+              drawJointDot(ctx, P.lHa, Math.max(5.5, 0.026 * P.lHa.scale), COLORS.leftDark);
+            }
+          },
+          {
+            z: (P.rSh.z + P.rEl.z) * 0.5,
+            draw: () => {
+              drawCapsuleSegment(ctx, P.rSh, P.rEl, Math.max(5.5, 0.027 * P.rSh.scale), COLORS.right);
+              drawJointDot(ctx, P.rSh, Math.max(5, 0.025 * P.rSh.scale), COLORS.jointRing);
+            }
+          },
+          {
+            z: (P.rEl.z + P.rHa.z) * 0.5,
+            draw: () => {
+              drawCapsuleSegment(ctx, P.rEl, P.rWr, Math.max(5, 0.023 * P.rEl.scale), COLORS.right);
+              drawJointDot(ctx, P.rEl, Math.max(4.5, 0.022 * P.rEl.scale), COLORS.jointRing);
+              drawJointDot(ctx, P.rHa, Math.max(5.5, 0.026 * P.rHa.scale), COLORS.rightDark);
+            }
+          }
+        ];
+
+        parts.sort((a, b) => b.z - a.z);
+        for (let i = 0; i < parts.length; i++) {
+          parts[i].draw();
+        }
+      }
+
+      /* ========================================================================
+       * 5. WEB AUDIO API (METRONOME + QUIZ FEEDBACK SOUNDS)
+       * ======================================================================== */
+      let audioCtx = null;
+      let isMuted = false;
+
+      function ensureAudioContext() {
+        if (isMuted) return null;
+        if (!audioCtx) {
+          const AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return null;
+          audioCtx = new AudioCtor();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playMetronomeBeat(beatNum1to8) {
+        if (isMuted) return;
+        const ctx = ensureAudioContext();
+        if (!ctx || ctx.state !== "running") return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const isAccent = beatNum1to8 === 1;
+
+        osc.type = isAccent ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(isAccent ? 1080 : 680, now);
+        osc.frequency.exponentialRampToValueAtTime(isAccent ? 860 : 540, now + (isAccent ? 0.10 : 0.08));
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(isAccent ? 0.42 : 0.24, now + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + (isAccent ? 0.11 : 0.085));
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      }
+
+      function playQuizCorrectSound() {
+        if (isMuted) return;
+        const ctx = ensureAudioContext();
+        if (!ctx || ctx.state !== "running") return;
+
+        const notes = [523.25, 659.25, 783.99];
+        const now = ctx.currentTime;
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          const t0 = now + i * 0.075;
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(0.28, t0 + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.24);
+        });
+      }
+
+      function playQuizWrongSound() {
+        if (isMuted) return;
+        const ctx = ensureAudioContext();
+        if (!ctx || ctx.state !== "running") return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.linearRampToValueAtTime(150, now + 0.24);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.32, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      }
+
+      function playQuizFanfare() {
+        if (isMuted) return;
+        const ctx = ensureAudioContext();
+        if (!ctx || ctx.state !== "running") return;
+
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        const now = ctx.currentTime;
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          const t0 = now + i * 0.095;
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(0.3, t0 + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.34);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.36);
+        });
+      }
+
+      /* ========================================================================
+       * 6. MODE 1 STATE & RENDERING CONTROLLER
+       * ======================================================================== */
+      const state = {
+        activeMode: "materi", // materi | kuis
+        activeMovementId: "marching_open_window",
+        viewMode: "auto",
+        isPlaying: false,
+        beatPhase: 0, // [0, totalBeats)
+        lastTriggeredBeatIdx: -1, // 0..totalBeats-1
+        bpm: 96,
+        speedMultiplier: 1,
+        lastFrameTime: null
+      };
+
+      const canvas = document.getElementById("ritmikCanvas");
+      const ctx2d = canvas.getContext("2d");
+      const canvasContainer = document.getElementById("canvasContainer");
+
+      const elMovementList = document.getElementById("movementList");
+      const elNavProgress = document.getElementById("navProgressPill");
+      const elStageKakiBadge = document.getElementById("stageKakiBadge");
+      const elStageTanganBadge = document.getElementById("stageTanganBadge");
+      const elStageMoveTitle = document.getElementById("stageMoveTitle");
+      const elPhaseBanner = document.getElementById("stagePhaseBanner");
+      const elSetCountType = document.getElementById("setCountType");
+      const elSetIndicatorVal = document.getElementById("setIndicatorVal");
+      const elExpTitle = document.getElementById("expTitle");
+      const elExpCounts = document.getElementById("expCounts");
+      const elExpKakiDesc = document.getElementById("expKakiDesc");
+      const elExpTanganDesc = document.getElementById("expTanganDesc");
+
+      const btnPlayPause = document.getElementById("btnPlayPause");
+      const iconPlay = document.getElementById("iconPlay");
+      const iconPause = document.getElementById("iconPause");
+      const playPauseText = document.getElementById("playPauseText");
+      const btnReset = document.getElementById("btnReset");
+      const btnMute = document.getElementById("btnMute");
+      const iconSoundOn = document.getElementById("iconSoundOn");
+      const iconSoundOff = document.getElementById("iconSoundOff");
+      const muteText = document.getElementById("muteText");
+      const bpmSlider = document.getElementById("bpmSlider");
+      const bpmValue = document.getElementById("bpmValue");
+      const beatTiles = Array.from(document.querySelectorAll(".beat-tile"));
+      const speedButtons = Array.from(document.querySelectorAll(".speed-btn"));
+      const viewButtons = Array.from(document.querySelectorAll(".view-btn"));
+
+      function getCurrentMovement() {
+        return MOVEMENTS.find((m) => m.id === state.activeMovementId) || MOVEMENTS[0];
+      }
+
+      function renderMovementList() {
+        elMovementList.innerHTML = "";
+        MOVEMENTS.forEach((move) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "movement-btn" + (move.id === state.activeMovementId ? " active" : "");
+          btn.setAttribute("role", "option");
+          btn.setAttribute("aria-selected", move.id === state.activeMovementId ? "true" : "false");
+          btn.innerHTML = `
+            <span class="movement-num">${move.num}</span>
+            <span class="movement-meta">
+              <span class="movement-name">${move.name}</span>
+              <span class="movement-tag">${move.countLabel}</span>
+            </span>
+          `;
+          btn.addEventListener("click", () => {
+            ensureAudioContext();
+            selectMovement(move.id, true);
+          });
+          elMovementList.appendChild(btn);
+        });
+      }
+
+      function updateExplanationPanel(move) {
+        elNavProgress.textContent = `${move.num} / ${MOVEMENTS.length}`;
+        elStageKakiBadge.textContent = `Kaki: ${move.kakiName}`;
+        elStageTanganBadge.textContent = `Tangan: ${move.tanganName}`;
+        elStageMoveTitle.textContent = move.name;
+        elSetCountType.textContent = move.countLabel;
+
+        elExpTitle.textContent = move.name;
+        elExpCounts.textContent = move.countLabel;
+        elExpKakiDesc.textContent = move.kakiDesc;
+        elExpTanganDesc.textContent = move.tanganDesc;
+      }
+
+      function updateBeatAndSetUI(globalBeatIdx) {
+        const move = getCurrentMovement();
+        const beat1to8 = (globalBeatIdx % 8) + 1;
+        const setNum = Math.floor(globalBeatIdx / 8) + 1;
+
+        elSetIndicatorVal.textContent = `Set ${setNum}/${move.sets}`;
+        beatTiles.forEach((tile) => {
+          tile.classList.toggle("active", Number(tile.dataset.beat) === beat1to8);
+        });
+        const label = move.phaseLabels[beat1to8 - 1] || "";
+        elPhaseBanner.innerHTML = `<strong>Hitungan ${beat1to8} (Set ${setNum}/${move.sets}):</strong> ${label}`;
+      }
+
+      function selectMovement(moveId, autoStart) {
+        const move = MOVEMENTS.find((m) => m.id === moveId);
+        if (!move) return;
+        state.activeMovementId = move.id;
+        state.beatPhase = 0;
+        state.lastTriggeredBeatIdx = -1;
+
+        renderMovementList();
+        updateExplanationPanel(move);
+        updateBeatAndSetUI(0);
+
+        if (autoStart) {
+          setPlaying(true);
+        } else {
+          renderMainCanvas();
+        }
+      }
+
+      function setPlaying(playing) {
+        if (playing) ensureAudioContext();
+        state.isPlaying = playing;
+        state.lastFrameTime = null;
+        if (playing && state.lastTriggeredBeatIdx === -1) {
+          const move = getCurrentMovement();
+          const idx = Math.floor(state.beatPhase) % move.totalBeats;
+          state.lastTriggeredBeatIdx = idx;
+          updateBeatAndSetUI(idx);
+          playMetronomeBeat((idx % 8) + 1);
+        }
+        iconPlay.style.display = playing ? "none" : "block";
+        iconPause.style.display = playing ? "block" : "none";
+        playPauseText.textContent = playing ? "Jeda" : "Putar";
+        btnPlayPause.classList.toggle("paused-state", playing);
+      }
+
+      function resizeCanvasEl(cEl, cCtx, containerEl) {
+        const rect = containerEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const w = Math.round(rect.width * dpr);
+        const h = Math.round(rect.height * dpr);
+        if (cEl.width !== w || cEl.height !== h) {
+          cEl.width = w;
+          cEl.height = h;
+        }
+        cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function renderSceneOnCanvas(cCtx, containerEl, move, phase, viewMode) {
+        const width = containerEl.clientWidth;
+        const height = containerEl.clientHeight;
+        if (!width || !height) return;
+
+        cCtx.clearRect(0, 0, width, height);
+        let camYaw = move.defaultYaw;
+        if (viewMode === "front") camYaw = 0;
+        else if (viewMode === "side") camYaw = -Math.PI * 0.48;
+
+        const project = createCamera(camYaw, width, height);
+        const pose = move.getPose(phase);
+        drawFloorAndGuides(cCtx, project, move, phase);
+        const skel = computeSkeleton(pose);
+        drawSkeleton(cCtx, project, skel);
+      }
+
+      function renderMainCanvas() {
+        if (state.activeMode !== "materi") return;
+        const move = getCurrentMovement();
+        renderSceneOnCanvas(ctx2d, canvasContainer, move, state.beatPhase, state.viewMode);
+      }
+
+      /* Preview Modal State for Mode 2 */
+      const previewState = {
+        open: false,
+        move: null,
+        phase: 0,
+        lastTime: null
+      };
+      const previewModalOverlay = document.getElementById("previewModalOverlay");
+      const previewStageContainer = document.getElementById("previewStageContainer");
+      const previewCanvas = document.getElementById("previewCanvas");
+      const previewCtx = previewCanvas.getContext("2d");
+      const previewModalTitle = document.getElementById("previewModalTitle");
+      const previewModalDesc = document.getElementById("previewModalDesc");
+
+      function openPreviewModal(move) {
+        previewState.open = true;
+        previewState.move = move;
+        previewState.phase = 0;
+        previewState.lastTime = null;
+        previewModalTitle.textContent = `${move.num}. ${move.name} (${move.countLabel})`;
+        previewModalDesc.textContent = `Kaki: ${move.kakiDesc} | Tangan: ${move.tanganDesc}`;
+        previewModalOverlay.classList.add("open");
+        resizeCanvasEl(previewCanvas, previewCtx, previewStageContainer);
+      }
+
+      function closePreviewModal() {
+        previewState.open = false;
+        previewState.move = null;
+        previewModalOverlay.classList.remove("open");
+      }
+
+      document.getElementById("btnClosePreview").addEventListener("click", closePreviewModal);
+      previewModalOverlay.addEventListener("click", (e) => {
+        if (e.target === previewModalOverlay) closePreviewModal();
+      });
+
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(() => {
+          resizeCanvasEl(canvas, ctx2d, canvasContainer);
+          renderMainCanvas();
+          if (previewState.open) resizeCanvasEl(previewCanvas, previewCtx, previewStageContainer);
+        });
+        ro.observe(canvasContainer);
+        ro.observe(previewStageContainer);
+      } else {
+        window.addEventListener("resize", () => {
+          resizeCanvasEl(canvas, ctx2d, canvasContainer);
+          renderMainCanvas();
+        });
+      }
+
+      function animationTick(timestamp) {
+        if (state.activeMode === "materi") {
+          if (state.isPlaying) {
+            const move = getCurrentMovement();
+            if (state.lastFrameTime !== null) {
+              const dt = Math.min(0.1, (timestamp - state.lastFrameTime) / 1000);
+              const beatsPerSec = (state.bpm / 60) * state.speedMultiplier;
+              state.beatPhase = (state.beatPhase + dt * beatsPerSec) % move.totalBeats;
+
+              const idx = Math.floor(state.beatPhase) % move.totalBeats;
+              if (idx !== state.lastTriggeredBeatIdx) {
+                state.lastTriggeredBeatIdx = idx;
+                updateBeatAndSetUI(idx);
+                playMetronomeBeat((idx % 8) + 1);
+              }
+            }
+            state.lastFrameTime = timestamp;
+          }
+          renderMainCanvas();
+        }
+
+        if (previewState.open && previewState.move) {
+          if (previewState.lastTime !== null) {
+            const dt = Math.min(0.1, (timestamp - previewState.lastTime) / 1000);
+            previewState.phase = (previewState.phase + dt * (state.bpm / 60)) % previewState.move.totalBeats;
+          }
+          previewState.lastTime = timestamp;
+          renderSceneOnCanvas(previewCtx, previewStageContainer, previewState.move, previewState.phase, "auto");
+        }
+
+        window.requestAnimationFrame(animationTick);
+      }
+
+      /* Mode 1 Event Listeners */
+      btnPlayPause.addEventListener("click", () => setPlaying(!state.isPlaying));
+
+      btnReset.addEventListener("click", () => {
+        ensureAudioContext();
+        state.beatPhase = 0;
+        state.lastTriggeredBeatIdx = -1;
+        setPlaying(false);
+        updateBeatAndSetUI(0);
+        renderMainCanvas();
+      });
+
+      speedButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          ensureAudioContext();
+          state.speedMultiplier = parseFloat(btn.dataset.speed) || 1;
+          speedButtons.forEach((b) => b.classList.toggle("active", b === btn));
+        });
+      });
+
+      bpmSlider.addEventListener("input", () => {
+        ensureAudioContext();
+        state.bpm = Number(bpmSlider.value);
+        bpmValue.textContent = String(state.bpm);
+      });
+
+      btnMute.addEventListener("click", () => {
+        isMuted = !isMuted;
+        if (!isMuted) ensureAudioContext();
+        btnMute.classList.toggle("muted", isMuted);
+        iconSoundOn.style.display = isMuted ? "none" : "block";
+        iconSoundOff.style.display = isMuted ? "block" : "none";
+        muteText.textContent = isMuted ? "Suara Bisu" : "Suara Aktif";
+      });
+
+      viewButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.viewMode = btn.dataset.view;
+          viewButtons.forEach((b) => b.classList.toggle("active", b === btn));
+          renderMainCanvas();
+        });
+      });
+
+      beatTiles.forEach((tile) => {
+        tile.addEventListener("click", () => {
+          ensureAudioContext();
+          const move = getCurrentMovement();
+          const b = Number(tile.dataset.beat); // 1..8
+          const currentSet = Math.floor(state.beatPhase / 8);
+          const idx = (currentSet * 8 + (b - 1)) % move.totalBeats;
+          state.beatPhase = idx + 0.05;
+          state.lastTriggeredBeatIdx = idx;
+          updateBeatAndSetUI(idx);
+          playMetronomeBeat(b);
+          renderMainCanvas();
+        });
+      });
+
+      /* ========================================================================
+       * 7. MODE 2: KUIS PASANGAN GERAKAN (10 PAIRS FROM MOVEMENTS 1-10)
+       * ======================================================================== */
+      const QUIZ_PAIRS = MOVEMENTS.slice(0, 10).map((m) => ({
+        id: m.id,
+        num: m.num,
+        name: m.name,
+        kaki: m.kakiName,
+        tangan: m.tanganName
+      }));
+
+      const quizState = {
+        modeCount: 5, // 5 (Mode Bertahap) | 10 (Mode Lengkap)
+        roundIndex: 0, // 0 or 1 in Mode Bertahap
+        shuffledAllPairs: [],
+        activePairs: [],
+        kakiOrder: [],
+        tanganOrder: [],
+        selectedKakiId: null,
+        selectedTanganId: null,
+        matchedIds: new Set(),
+        score: 0,
+        attempts: 0,
+        lockedWrong: false,
+        lastMatchedMove: null
+      };
+
+      const quizModeButtons = Array.from(document.querySelectorAll(".quiz-mode-btn"));
+      const elQuizRoundPill = document.getElementById("quizRoundPill");
+      const elQuizRoundVal = document.getElementById("quizRoundVal");
+      const elQuizScoreVal = document.getElementById("quizScoreVal");
+      const elQuizMatchedVal = document.getElementById("quizMatchedVal");
+      const elQuizAttemptsVal = document.getElementById("quizAttemptsVal");
+      const elQuizFeedbackBar = document.getElementById("quizFeedbackBar");
+      const elQuizFeedbackText = document.getElementById("quizFeedbackText");
+      const btnQuizPreview = document.getElementById("btnQuizPreview");
+      const btnQuizPreviewLabel = document.getElementById("btnQuizPreviewLabel");
+      const elQuizKakiList = document.getElementById("quizKakiList");
+      const elQuizTanganList = document.getElementById("quizTanganList");
+
+      const quizCompleteOverlay = document.getElementById("quizCompleteOverlay");
+      const elFinalScore = document.getElementById("finalScore");
+      const elFinalMatched = document.getElementById("finalMatched");
+      const elFinalAttempts = document.getElementById("finalAttempts");
+      const btnNextRound = document.getElementById("btnNextRound");
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function initQuizSession(reshuffleAll) {
+        if (reshuffleAll || quizState.shuffledAllPairs.length === 0) {
+          quizState.shuffledAllPairs = shuffleArray(QUIZ_PAIRS);
+          quizState.roundIndex = 0;
+          quizState.score = 0;
+          quizState.attempts = 0;
+        }
+
+        if (quizState.modeCount === 5) {
+          const start = quizState.roundIndex * 5;
+          quizState.activePairs = quizState.shuffledAllPairs.slice(start, start + 5);
+          elQuizRoundPill.style.display = "inline-flex";
+          elQuizRoundVal.textContent = `${quizState.roundIndex + 1} / 2`;
+        } else {
+          quizState.activePairs = quizState.shuffledAllPairs.slice(0, 10);
+          elQuizRoundPill.style.display = "none";
+        }
+
+        quizState.kakiOrder = shuffleArray(quizState.activePairs);
+        quizState.tanganOrder = shuffleArray(quizState.activePairs);
+        quizState.selectedKakiId = null;
+        quizState.selectedTanganId = null;
+        quizState.matchedIds = new Set();
+        quizState.lockedWrong = false;
+        quizState.lastMatchedMove = null;
+
+        quizCompleteOverlay.classList.remove("open");
+        setQuizFeedback("neutral", 'Sentuh satu kartu <strong>Gerakan Kaki</strong> lalu pasangkan dengan kartu <strong>Gerakan Tangan</strong> yang tepat!', null);
+        renderQuizBoard();
+        updateQuizStatsUI();
+      }
+
+      function setQuizFeedback(type, htmlMsg, matchedMove) {
+        elQuizFeedbackBar.classList.remove("success", "error");
+        if (type === "success") elQuizFeedbackBar.classList.add("success");
+        else if (type === "error") elQuizFeedbackBar.classList.add("error");
+        elQuizFeedbackText.innerHTML = htmlMsg;
+
+        if (matchedMove) {
+          quizState.lastMatchedMove = matchedMove;
+          btnQuizPreviewLabel.textContent = `Lihat Gerakan: ${matchedMove.name}`;
+          btnQuizPreview.style.display = "inline-flex";
+        } else {
+          btnQuizPreview.style.display = "none";
+        }
+      }
+
+      function updateQuizStatsUI() {
+        elQuizScoreVal.textContent = String(quizState.score);
+        elQuizMatchedVal.textContent = `${quizState.matchedIds.size} / ${quizState.activePairs.length}`;
+        elQuizAttemptsVal.textContent = String(quizState.attempts);
+      }
+
+      function renderQuizBoard(wrongPair) {
+        const isDense = quizState.modeCount === 10;
+        elQuizKakiList.classList.toggle("dense", isDense);
+        elQuizTanganList.classList.toggle("dense", isDense);
+
+        elQuizKakiList.innerHTML = "";
+        quizState.kakiOrder.forEach((item) => {
+          const isMatched = quizState.matchedIds.has(item.id);
+          const isSelected = quizState.selectedKakiId === item.id;
+          const isWrong = wrongPair && wrongPair.kakiId === item.id;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-card";
+          if (isMatched) btn.classList.add("matched");
+          else if (isWrong) btn.classList.add("wrong");
+          else if (isSelected) btn.classList.add("selected");
+          btn.disabled = isMatched;
+          btn.innerHTML = `
+            <span>${item.kaki}</span>
+            <span class="card-badge">${isMatched ? "Cocok ✓" : isSelected ? "Dipilih" : "Kaki"}</span>
+          `;
+          btn.addEventListener("click", () => handleQuizCardClick("kaki", item.id));
+          elQuizKakiList.appendChild(btn);
+        });
+
+        elQuizTanganList.innerHTML = "";
+        quizState.tanganOrder.forEach((item) => {
+          const isMatched = quizState.matchedIds.has(item.id);
+          const isSelected = quizState.selectedTanganId === item.id;
+          const isWrong = wrongPair && wrongPair.tanganId === item.id;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-card";
+          if (isMatched) btn.classList.add("matched");
+          else if (isWrong) btn.classList.add("wrong");
+          else if (isSelected) btn.classList.add("selected");
+          btn.disabled = isMatched;
+          btn.innerHTML = `
+            <span>${item.tangan}</span>
+            <span class="card-badge">${isMatched ? "Cocok ✓" : isSelected ? "Dipilih" : "Tangan"}</span>
+          `;
+          btn.addEventListener("click", () => handleQuizCardClick("tangan", item.id));
+          elQuizTanganList.appendChild(btn);
+        });
+      }
+
+      function handleQuizCardClick(side, pairId) {
+        if (quizState.lockedWrong || quizState.matchedIds.has(pairId)) return;
+        ensureAudioContext();
+
+        if (side === "kaki") {
+          quizState.selectedKakiId = quizState.selectedKakiId === pairId ? null : pairId;
+        } else {
+          quizState.selectedTanganId = quizState.selectedTanganId === pairId ? null : pairId;
+        }
+
+        if (quizState.selectedKakiId && quizState.selectedTanganId) {
+          quizState.attempts += 1;
+          const kId = quizState.selectedKakiId;
+          const tId = quizState.selectedTanganId;
+
+          if (kId === tId) {
+            // Correct Match!
+            quizState.matchedIds.add(kId);
+            quizState.selectedKakiId = null;
+            quizState.selectedTanganId = null;
+            quizState.score += 10;
+
+            const move = MOVEMENTS.find((m) => m.id === kId);
+            playQuizCorrectSound();
+            setQuizFeedback(
+              "success",
+              `<strong>Tepat Sekali!</strong> Pasangan <strong>${move.name}</strong> cocok (+10 poin).`,
+              move
+            );
+            renderQuizBoard();
+            updateQuizStatsUI();
+
+            if (quizState.matchedIds.size === quizState.activePairs.length) {
+              setTimeout(showQuizCompletion, 480);
+            }
+          } else {
+            // Wrong Match!
+            quizState.lockedWrong = true;
+            playQuizWrongSound();
+            setQuizFeedback(
+              "error",
+              "<strong>Belum Tepat!</strong> Pasangan gerakan kaki dan tangan belum cocok. Silakan coba lagi.",
+              null
+            );
+            renderQuizBoard({ kakiId: kId, tanganId: tId });
+            updateQuizStatsUI();
+
+            setTimeout(() => {
+              quizState.selectedKakiId = null;
+              quizState.selectedTanganId = null;
+              quizState.lockedWrong = false;
+              renderQuizBoard();
+            }, 580);
+          }
+        } else {
+          renderQuizBoard();
+        }
+      }
+
+      function showQuizCompletion() {
+        playQuizFanfare();
+        elFinalScore.textContent = String(quizState.score);
+        elFinalMatched.textContent = `${quizState.matchedIds.size} / ${quizState.activePairs.length}`;
+        elFinalAttempts.textContent = String(quizState.attempts);
+
+        const hasNextRound = quizState.modeCount === 5 && quizState.roundIndex === 0;
+        btnNextRound.style.display = hasNextRound ? "inline-flex" : "none";
+        document.getElementById("completeHeading").textContent = hasNextRound
+          ? "Hebat! Ronde 1 Selesai!"
+          : "Hebat! Semua Pasangan Gerakan Tepat!";
+        document.getElementById("completeSubtext").textContent = hasNextRound
+          ? "Kamu berhasil mencocokkan 5 pasangan pertama. Lanjutkan ke Ronde 2 atau acak soal baru!"
+          : "Seluruh pasangan gerakan kaki dan tangan berhasil dicocokkan dengan sangat baik!";
+
+        quizCompleteOverlay.classList.add("open");
+      }
+
+      btnQuizPreview.addEventListener("click", () => {
+        if (quizState.lastMatchedMove) openPreviewModal(quizState.lastMatchedMove);
+      });
+
+      quizModeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          ensureAudioContext();
+          const qm = Number(btn.dataset.qmode);
+          quizState.modeCount = qm;
+          quizModeButtons.forEach((b) => b.classList.toggle("active", b === btn));
+          initQuizSession(true);
+        });
+      });
+
+      document.getElementById("btnQuizReset").addEventListener("click", () => {
+        ensureAudioContext();
+        initQuizSession(true);
+      });
+
+      btnNextRound.addEventListener("click", () => {
+        ensureAudioContext();
+        quizState.roundIndex = 1;
+        initQuizSession(false);
+      });
+
+      document.getElementById("btnPlayAgain").addEventListener("click", () => {
+        ensureAudioContext();
+        initQuizSession(true);
+      });
+
+      /* ========================================================================
+       * 8. TOP MODE SWITCHER & FULLSCREEN API
+       * ======================================================================== */
+      const modeTabs = Array.from(document.querySelectorAll(".mode-tab"));
+      const viewMateri = document.getElementById("viewMateri");
+      const viewKuis = document.getElementById("viewKuis");
+
+      modeTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          ensureAudioContext();
+          const targetMode = tab.dataset.mode;
+          if (targetMode === state.activeMode) return;
+          state.activeMode = targetMode;
+
+          modeTabs.forEach((t) => {
+            const act = t.dataset.mode === targetMode;
+            t.classList.toggle("active", act);
+            t.setAttribute("aria-selected", act ? "true" : "false");
+          });
+
+          viewMateri.classList.toggle("active", targetMode === "materi");
+          viewKuis.classList.toggle("active", targetMode === "kuis");
+
+          if (targetMode === "kuis") {
+            setPlaying(false);
+            if (quizState.activePairs.length === 0) initQuizSession(true);
+          } else {
+            resizeCanvasEl(canvas, ctx2d, canvasContainer);
+            renderMainCanvas();
+          }
+        });
+      });
+
+      const btnFullscreen = document.getElementById("btnFullscreen");
+      const fsIconEnter = document.getElementById("fsIconEnter");
+      const fsIconExit = document.getElementById("fsIconExit");
+      const fsLabel = document.getElementById("fsLabel");
+
+      function updateFullscreenUI() {
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        fsIconEnter.style.display = isFs ? "none" : "block";
+        fsIconExit.style.display = isFs ? "block" : "none";
+        fsLabel.textContent = isFs ? "Keluar Layar Penuh" : "Layar Penuh";
+      }
+
+      btnFullscreen.addEventListener("click", () => {
+        const docEl = document.documentElement;
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        if (!isFs) {
+          const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+          if (req) Promise.resolve(req.call(docEl)).catch(() => {});
+        } else {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (exit) Promise.resolve(exit.call(document)).catch(() => {});
+        }
+      });
+
+      document.addEventListener("fullscreenchange", updateFullscreenUI);
+      document.addEventListener("webkitfullscreenchange", updateFullscreenUI);
+
+      // Initialize app
+      resizeCanvasEl(canvas, ctx2d, canvasContainer);
+      selectMovement("marching_open_window", false);
+      initQuizSession(true);
+      window.requestAnimationFrame(animationTick);
+    })();
+  </script>
+</body>
+</html>
